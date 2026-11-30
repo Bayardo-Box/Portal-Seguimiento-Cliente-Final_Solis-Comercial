@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-11-30T16:48:38-06:00",
+ "generado": "2026-11-30T17:47:56-06:00",
  "tableros": {
   "plan": {
    "nombre": "Plan de Ventas",
@@ -9,7 +9,7 @@
     {
      "f": "totales.json",
      "bytes": 2516,
-     "sha": "3165470ea23b"
+     "sha": "2d422035d846"
     },
     {
      "f": "facturas_2025-10.json.gz",
@@ -28,11 +28,11 @@
     },
     {
      "f": "facturas_2026-11.json.gz",
-     "bytes": 41754,
-     "sha": "b87c4111c941"
+     "bytes": 41998,
+     "sha": "660182c6aff1"
     }
    ],
-   "corte": "2026-11-30T16:48:38-06:00"
+   "corte": "2026-11-30T17:47:56-06:00"
   },
   "ventas": {
    "nombre": "Dashboard de Ventas",
@@ -41,7 +41,7 @@
     {
      "f": "totales.json",
      "bytes": 2516,
-     "sha": "3165470ea23b"
+     "sha": "2d422035d846"
     },
     {
      "f": "facturas_2025-10.json.gz",
@@ -60,16 +60,16 @@
     },
     {
      "f": "facturas_2026-11.json.gz",
-     "bytes": 41754,
-     "sha": "b87c4111c941"
+     "bytes": 41998,
+     "sha": "660182c6aff1"
     },
     {
      "f": "lineas.json",
-     "bytes": 87049,
-     "sha": "50bf829b7f96"
+     "bytes": 87683,
+     "sha": "34da9dcbc544"
     }
    ],
-   "corte": "2026-11-30T16:48:38-06:00"
+   "corte": "2026-11-30T17:47:56-06:00"
   },
   "winback": {
    "nombre": "Recontacto de Clientes",
@@ -77,13 +77,13 @@
    "archivos": [
     {
      "f": "wb_fac.json.gz",
-     "bytes": 514942,
-     "sha": "6dbb3c76d292"
+     "bytes": 514994,
+     "sha": "fa3b88e30503"
     },
     {
      "f": "wb_pot.json.gz",
-     "bytes": 347734,
-     "sha": "93d49a857803"
+     "bytes": 347777,
+     "sha": "16a0a4f770d4"
     },
     {
      "f": "wb_may.json.gz",
@@ -92,21 +92,21 @@
     },
     {
      "f": "wb_task.json.gz",
-     "bytes": 181907,
-     "sha": "f3462497267f"
+     "bytes": 181934,
+     "sha": "a9beafc7ade8"
     },
     {
      "f": "wb_call.json.gz",
-     "bytes": 5931,
-     "sha": "15a0c17623f8"
+     "bytes": 5932,
+     "sha": "e156df138ba8"
     },
     {
      "f": "wb_deal.json.gz",
-     "bytes": 214867,
-     "sha": "c3d0e8b9a5b7"
+     "bytes": 214893,
+     "sha": "e6dc5ef7c05b"
     }
    ],
-   "corte": "2026-11-30T16:48:38-06:00"
+   "corte": "2026-11-30T17:47:56-06:00"
   },
   "cashback": {
    "nombre": "Cashback",
@@ -115,7 +115,7 @@
     {
      "f": "totales.json",
      "bytes": 2516,
-     "sha": "3165470ea23b"
+     "sha": "2d422035d846"
     },
     {
      "f": "facturas_2025-10.json.gz",
@@ -134,16 +134,16 @@
     },
     {
      "f": "facturas_2026-11.json.gz",
-     "bytes": 41754,
-     "sha": "b87c4111c941"
+     "bytes": 41998,
+     "sha": "660182c6aff1"
     },
     {
      "f": "cashback.json.gz",
      "bytes": 49601,
-     "sha": "6f15a3a07f0d"
+     "sha": "214f8739511d"
     }
    ],
-   "corte": "2026-11-30T16:48:38-06:00"
+   "corte": "2026-11-30T17:47:56-06:00"
   }
  }
 }
