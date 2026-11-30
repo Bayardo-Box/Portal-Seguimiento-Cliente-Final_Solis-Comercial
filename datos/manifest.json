@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-11-30T17:47:56-06:00",
+ "generado": "2026-11-30T17:49:47-06:00",
  "tableros": {
   "plan": {
    "nombre": "Plan de Ventas",
@@ -32,7 +32,7 @@
      "sha": "660182c6aff1"
     }
    ],
-   "corte": "2026-11-30T17:47:56-06:00"
+   "corte": "2026-11-30T17:49:47-06:00"
   },
   "ventas": {
    "nombre": "Dashboard de Ventas",
@@ -65,11 +65,11 @@
     },
     {
      "f": "lineas.json",
-     "bytes": 87683,
-     "sha": "34da9dcbc544"
+     "bytes": 97941,
+     "sha": "87b7ef4b1e4d"
     }
    ],
-   "corte": "2026-11-30T17:47:56-06:00"
+   "corte": "2026-11-30T17:49:47-06:00"
   },
   "winback": {
    "nombre": "Recontacto de Clientes",
@@ -106,7 +106,7 @@
      "sha": "e6dc5ef7c05b"
     }
    ],
-   "corte": "2026-11-30T17:47:56-06:00"
+   "corte": "2026-11-30T17:49:47-06:00"
   },
   "cashback": {
    "nombre": "Cashback",
@@ -143,7 +143,7 @@
      "sha": "214f8739511d"
     }
    ],
-   "corte": "2026-11-30T17:47:56-06:00"
+   "corte": "2026-11-30T17:49:47-06:00"
   }
  }
 }
