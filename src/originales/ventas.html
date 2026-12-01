@@ -156,7 +156,7 @@ th.proj,td.proj{background:var(--sunk)}
         </div>
       </div>
       <div class="actions">
-        <div class="seg" id="month-seg" role="group" aria-label="Mes del reporte"><button type="button" data-m="2026-10" aria-pressed="false">Oct 2026</button><button type="button" data-m="2026-11" aria-pressed="false">Nov 2026</button></div>
+        <div class="seg" id="month-seg" role="group" aria-label="Mes del reporte"><button type="button" data-m="2026-10" aria-pressed="false">Oct 2026</button><button type="button" data-m="2026-11" aria-pressed="false">Nov 2026</button><button type="button" data-m="2026-12" aria-pressed="false">Dic 2026</button></div>
         <button id="btn-pdf" class="primary" type="button">Exportar PDF</button>
       </div>
     </header>
@@ -294,7 +294,6 @@ th.proj,td.proj{background:var(--sunk)}
         {key:"michelle", name:"Michelle Paladino",  sp:SP.michelle, div:"ari",    group:"Ari Store", plan:25000},
         ...ARI_EXTRA,
         {key:"pravia",   name:"David Pravia",       match:/pravia/i, div:"mayoreo",group:"El Mayoreo", plan:25000},
-        {key:"angie",    name:"Angie Aguirre",      sp:SP.angie,    div:"mayoreo",group:"El Mayoreo", plan:0},
         {key:"katherine",name:"Katherine Mejía",    sp:SP.katherine,div:"otros",  group:"Sin plan", plan:0, optional:true},
       ],
       divs:[
@@ -307,7 +306,34 @@ th.proj,td.proj{background:var(--sunk)}
       // Plan de Ventas Noviembre 2026: total empresa por semana y peso por día (base oct 2026)
       weekPlan:[86272, 64228, 93793, 159177, 26530],
       dayW:{0:0, 1:15.1, 2:21.4, 3:12.2, 4:17.4, 5:13.0, 6:20.8},
-      note:"Plan de noviembre: 1ª quincena 35% y 2ª quincena 65%; semanas S1 20.1%, S2 14.9%, S3 21.8%, S4 37.0%, S5 6.2%; días según el peso de venta de octubre 2026. Katherine Mejía no tiene plan en noviembre.",
+      excludeSp:[SP.angie],
+      note:"Plan de noviembre: 1ª quincena 35% y 2ª quincena 65%; semanas S1 20.1%, S2 14.9%, S3 21.8%, S4 37.0%, S5 6.2%; días según el peso de venta de octubre 2026. Katherine Mejía no tiene plan en noviembre. Angie Aguirre queda fuera del análisis de noviembre.",
+    },
+    "2026-12": {
+      year:2026, month:12, planTotal:560000,
+      roster:[
+        {key:"ana",      name:"Ana Molina",         sp:SP.ana,      div:"senior", group:"Los Robles", plan:83500},
+        {key:"david",    name:"David Betancourt",   sp:SP.david,    div:"junior", group:"Los Robles", plan:73300},
+        {key:"deyling",  name:"Deyling Villanueva", sp:SP.deyling,  div:"junior", group:"Los Robles", plan:73300},
+        {key:"jassuara", name:"Jassuara Huembes",   sp:SP.jassuara, div:"junior", group:"Los Robles", plan:73300},
+        {key:"nahum",    name:"Nahum Estrada",      sp:SP.nahum,    div:"junior", group:"Los Robles", plan:73300},
+        {key:"brandon",  name:"Brandon Hernández",  sp:SP.brandon,  div:"junior", group:"Los Robles", plan:73300},
+        {key:"ac",       name:"Atención al Cliente",sp:SP.ac,       div:"ac",     group:"Los Robles", plan:50000},
+        {key:"michelle", name:"Michelle Paladino",  sp:SP.michelle, div:"ari",    group:"Ari Store", plan:40000},
+        ...ARI_EXTRA,
+        {key:"pravia",   name:"David Pravia",       match:/pravia/i, div:"mayoreo",group:"El Mayoreo", plan:20000},
+        {key:"angie",    name:"Angie Aguirre",      sp:SP.angie,    div:"mayoreo",group:"El Mayoreo", plan:0, optional:true},
+        {key:"katherine",name:"Katherine Mejía",    sp:SP.katherine,div:"otros",  group:"Sin plan", plan:0, optional:true},
+      ],
+      divs:[
+        {id:"senior", label:"División Senior"}, {id:"junior", label:"División Junior"},
+        {id:"ac", label:"Área de Atención al Cliente"},
+        {sub:true, label:"Subtotal Sucursal Los Robles", of:["senior","junior","ac"]},
+        {id:"ari", label:"Planes especiales · Ari Store"}, {id:"mayoreo", label:"Planes especiales · El Mayoreo"},
+        {id:"otros", label:"Otros vendedores sin plan asignado"},
+      ],
+      weekPlan:null, dayW:null,
+      note:"Plan de diciembre 2026: total empresa $560,000 (Los Robles $500,000; Ari Store $40,000; El Mayoreo $20,000). Vendedor Ari Store y Angie Aguirre con plan $0. Primera quincena = 35% del plan.",
     },
   };
 
@@ -501,6 +527,7 @@ th.proj,td.proj{background:var(--sunk)}
 
   function assign(inv){
     if(EXCLUDE.test(inv.spn)) return null;
+    if(C.excludeSp && C.excludeSp.includes(inv.sp)) return null;
     for(const a of C.roster){ if(a.sp && a.sp===inv.sp) return a.key; }
     for(const a of C.roster){ if(a.match && a.match.test(inv.spn)) return a.key; }
     return "otro:" + (inv.spn || "Sin vendedor asignado");
@@ -888,5 +915,6 @@ th.proj,td.proj{background:var(--sunk)}
   })();
 })();
 </script>
+
 
 </body></html>
