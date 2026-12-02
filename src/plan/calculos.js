@@ -1,5 +1,5 @@
-// ---- Ventas diarias en vivo: una consulta de Zoho Books por día de noviembre
-window.SV_DIAS = Array.from({ length: 30 }, (_, i) => 'z_11' + String(i + 1).padStart(2, '0'));
+// ---- Ventas diarias en vivo: una consulta de Zoho Books por día de diciembre
+window.SV_DIAS = Array.from({ length: 31 }, (_, i) => 'z_12' + String(i + 1).padStart(2, '0'));
 for (const id of window.SV_DIAS) {
   dash.loader(id, {
     description: 'Facturas del día de Zoho Books como filas: número, fecha, hora de creación, vendedor, sucursal, estado y total.',
@@ -28,39 +28,39 @@ for (const id of window.SV_DIAS) {
   });
 }
 
-dash.calc('ventas_nov', {
+dash.calc('ventas_dic', {
   inputs: window.SV_DIAS,
-  title: 'Ventas de noviembre por ejecutivo',
-  description: 'Facturas de noviembre sin anuladas ni borradores, acreditadas a cada ejecutivo del plan por su nombre de vendedor en Zoho Books.',
-  fn: (...dias_de_noviembre) => {
-    const EJ = { 'Ana Molina Zelaya': 'Ana Molina', 'David Steven Betancourt': 'David Betancourt', 'Deyling Jorlenne Villanueva Aburto': 'Deyling Villanueva', 'Jassuara Huembes': 'Jassuara Huembes', 'Nahum estrada Herrera': 'Nahum Estrada', 'Brandon Hernández': 'Brandon Hernández', 'ATENCION AL CLIENTE': 'Atención al Cliente', 'Michelle Paladino': 'Michelle Paladino', 'Angie Cristina Aguirre Perez': 'Angie Aguirre' };
-    return dias_de_noviembre.flat()
+  title: 'Ventas de diciembre por ejecutivo',
+  description: 'Facturas de diciembre sin anuladas ni borradores, acreditadas a cada ejecutivo del plan por su nombre de vendedor en Zoho Books.',
+  fn: (...dias_de_diciembre) => {
+    const EJ = { 'Ana Molina Zelaya': 'Ana Molina', 'David Steven Betancourt': 'David Betancourt', 'Deyling Jorlenne Villanueva Aburto': 'Deyling Villanueva', 'Jassuara Huembes': 'Jassuara Huembes', 'Nahum estrada Herrera': 'Nahum Estrada', 'Brandon Hernández': 'Brandon Hernández', 'ATENCION AL CLIENTE': 'Atención al Cliente', 'Michelle Paladino': 'Michelle Paladino', 'Angie Cristina Aguirre Perez': 'Angie Aguirre', 'ARI STORE': 'Vendedor Ari Store', 'David Pravia': 'David Pravia' };
+    return dias_de_diciembre.flat()
       .filter((f) => f.estado !== 'void' && f.estado !== 'draft' && EJ[f.vendedor])
       .map((f) => ({ factura: f.factura, fecha: f.fecha, hora: String(f.creada || '').slice(0, 10) === f.fecha ? String(f.creada).slice(11, 16) : '23:59', ejecutivo: EJ[f.vendedor], total: Number(f.total) }));
   },
 });
 
 dash.calc('desempeno', {
-  inputs: ['ventas_nov', 'plan_diario', 'plan_ejecutivos'],
+  inputs: ['ventas_dic', 'plan_diario', 'plan_ejecutivos'],
   title: 'Desempeño diario vs. plan',
   description: 'Por día hábil y ejecutivo: cuota, venta, % logrado, hora de cuota, semáforos, condición de quincena (35%), incentivo, acumulados, proyección y brechas, con subtotales por sucursal y total.',
-  fn: (ventas_nov, plan_diario, plan_ejecutivos) => {
+  fn: (ventas_dic, plan_diario, plan_ejecutivos) => {
     const r2 = (x) => Math.round(x * 100) / 100;
     const div = (a, b) => (b ? a / b : null);
     const luz = (p) => (p == null ? '' : p >= 1 ? 'Verde' : p >= 0.7 ? 'Amarillo' : 'Rojo');
     const luzMes = (p) => (p == null ? '' : p >= 1 ? 'Verde' : p >= 0.9 ? 'Amarillo' : 'Rojo');
-    const MINIMO = 0.35, CORTE_Q = '2026-11-15';
+    const MINIMO = 0.35, CORTE_Q = '2026-12-15';
     const SUC = ['Los Robles', 'Ari Store', 'El Mayoreo'];
     const execs = [...plan_ejecutivos].sort((a, b) => a.orden - b.orden);
     const fechas = [...new Set(plan_diario.map((r) => r.fecha))].sort();
-    const ventaHasta = (ej, f) => ventas_nov.filter((v) => v.ejecutivo === ej && v.fecha <= f).reduce((s, v) => s + v.total, 0);
+    const ventaHasta = (ej, f) => ventas_dic.filter((v) => v.ejecutivo === ej && v.fecha <= f).reduce((s, v) => s + v.total, 0);
     const racha = {};
     const out = [];
     for (const fecha of fechas) {
       const info = plan_diario.find((r) => r.fecha === fecha);
       const filas = execs.map((e) => {
         const plan_dia = plan_diario.find((r) => r.fecha === fecha && r.ejecutivo === e.ejecutivo).plan_dia;
-        const hoy = ventas_nov.filter((v) => v.ejecutivo === e.ejecutivo && v.fecha === fecha).sort((a, b) => (a.hora < b.hora ? -1 : 1));
+        const hoy = ventas_dic.filter((v) => v.ejecutivo === e.ejecutivo && v.fecha === fecha).sort((a, b) => (a.hora < b.hora ? -1 : 1));
         let venta_dia = 0, hora = '';
         for (const v of hoy) { venta_dia += v.total; if (!hora && venta_dia >= plan_dia) hora = v.hora; }
         const cumple = venta_dia >= plan_dia;
@@ -96,16 +96,21 @@ dash.calc('desempeno', {
           brecha: r2(Math.max(0, e.plan_mensual - venta_acum)), brecha_dia: r2(Math.max(0, plan_dia - venta_dia)), semaforo,
           cumple: cumple || semaforo === 'Libre', racha: rc.cur, racha_semana: rc.best, dias_cumplidos_semana: rc.cnt, logro_quincena: logro_q, condicion, incentivo };
       });
+      // Vendedores sin plan: su venta suma a la sucursal, pero no tienen cuota, semáforo ni incentivo
+      for (let i = 0; i < filas.length; i++) {
+        if (!(filas[i].plan_mensual > 0)) filas[i] = { ...filas[i], semaforo: 'Sin plan', semaforo_mes: '', incentivo: 'Sin plan asignado', condicion: 'Sin plan', cumple: false, pct_dia: null, pct_logro: null, pct_ritmo: null, proyeccion: null, hora_meta: '', logro_quincena: null, brecha: 0, brecha_dia: 0 };
+      }
       const resumen = (nombre, sucursal, grupo, tipo) => {
         const s = (k) => grupo.reduce((t, f) => t + f[k], 0);
-        const n = grupo.filter((f) => f.cumple).length;
+        const conPlan = grupo.filter((f) => f.plan_mensual > 0);
+        const n = conPlan.filter((f) => f.cumple).length;
         const pm = s('plan_mensual'), pd = s('plan_dia'), vd = s('venta_dia'), pa = s('plan_acum'), va = s('venta_acum');
         return { fecha, dia: info.dia, semana: info.semana, tipo, ejecutivo: nombre, sucursal, division: '', plan_mensual: pm, plan_dia: r2(pd), venta_dia: r2(vd),
           pct_dia: div(vd, pd), hora_meta: '', plan_acum: r2(pa), venta_acum: r2(va), pct_logro: div(va, pm), pct_ritmo: div(va, pa),
           proyeccion: pa ? r2(va / pa * pm) : null, semaforo_mes: luzMes(div(va, pa)), brecha: r2(Math.max(0, pm - va)),
           brecha_dia: r2(grupo.reduce((t, f) => t + f.brecha_dia, 0)), semaforo: luz(div(vd, pd)), cumple: vd >= pd, racha: null, racha_semana: null,
-          logro_quincena: null, condicion: grupo.filter((f) => f.condicion === 'Habilitado').length + ' de ' + grupo.length + ' habilitados',
-          incentivo: n + ' de ' + grupo.length + ' cumplieron' };
+          logro_quincena: null, condicion: conPlan.filter((f) => f.condicion === 'Habilitado').length + ' de ' + conPlan.length + ' habilitados',
+          incentivo: n + ' de ' + conPlan.length + ' cumplieron' };
       };
       const dia = [];
       for (const suc of SUC) {
@@ -164,10 +169,10 @@ dash.calc('plan_semanal', {
 });
 
 dash.calc('calendario', {
-  inputs: ['ventas_nov', 'plan_diario', 'plan_ejecutivos'],
+  inputs: ['ventas_dic', 'plan_diario', 'plan_ejecutivos'],
   title: 'Venta y plan por día calendario',
-  description: 'Del 1 al 30 de noviembre: plan del día (sin cuota los domingos), venta del día, % de cumplimiento y acumulados, por ejecutivo, sucursal y empresa.',
-  fn: (ventas_nov, plan_diario, plan_ejecutivos) => {
+  description: 'Del 1 al 31 de diciembre: plan del día (sin cuota los domingos y el 25), venta del día, % de cumplimiento y acumulados, por ejecutivo, sucursal y empresa.',
+  fn: (ventas_dic, plan_diario, plan_ejecutivos) => {
     const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
     const r2 = (x) => Math.round(x * 100) / 100;
     const luz = (p) => (p >= 1 ? 'Verde' : p >= 0.7 ? 'Amarillo' : 'Rojo');
@@ -178,11 +183,11 @@ dash.calc('calendario', {
     const out = [];
     for (const [nombre, tipo, sucursal, miembros] of grupos) {
       let pa = 0, va = 0;
-      for (let d = 1; d <= 30; d++) {
-        const fecha = '2026-11-' + String(d).padStart(2, '0');
+      for (let d = 1; d <= 31; d++) {
+        const fecha = '2026-12-' + String(d).padStart(2, '0');
         const dia = DIAS[new Date(fecha + 'T12:00:00Z').getUTCDay()];
         const plan = plan_diario.filter((r) => r.fecha === fecha && miembros.includes(r.ejecutivo)).reduce((t, r) => t + r.plan_dia, 0);
-        const venta = ventas_nov.filter((v) => v.fecha === fecha && miembros.includes(v.ejecutivo)).reduce((t, v) => t + v.total, 0);
+        const venta = ventas_dic.filter((v) => v.fecha === fecha && miembros.includes(v.ejecutivo)).reduce((t, v) => t + v.total, 0);
         pa += plan; va += venta;
         out.push({ fecha, dia, ejecutivo: nombre, tipo, sucursal, plan_dia: r2(plan), venta_dia: r2(venta), pct_dia: plan ? venta / plan : null, semaforo: plan ? luz(venta / plan) : 'Sin cuota', plan_acum: r2(pa), venta_acum: r2(va) });
       }
@@ -202,14 +207,14 @@ window.SV = {
   txt: (v) => (v == null ? '' : String(v)),
   enc: (v) => encodeURIComponent(String(v)),
   DIAS: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
-  corte: () => dash.params().corte || '2026-11-02',
+  corte: () => dash.params().corte || '2026-12-01',
   ej: () => dash.params().ej || 'Total empresa',
-  semDe: (f) => 'Semana ' + Math.max(1, Math.floor((Number(f.slice(8, 10)) - 2) / 7) + 1),
+  semDe: (f) => { const d = Number(f.slice(8, 10)); return 'Semana ' + (d < 7 ? 1 : Math.floor((d - 7) / 7) + 2); },
   semana: () => dash.params().semana || window.SV.semDe(window.SV.corte()),
   asesor: () => dash.params().asesor || 'Todos',
   ajustar(s) {
-    if (!s || s < '2026-11-02') s = '2026-11-02';
-    if (s > '2026-11-30') s = '2026-11-30';
+    if (!s || s < '2026-12-01') s = '2026-12-01';
+    if (s > '2026-12-31') s = '2026-12-31';
     const d = new Date(s + 'T12:00:00Z');
     if (d.getUTCDay() === 0) { d.setUTCDate(d.getUTCDate() - 1); s = d.toISOString().slice(0, 10); }
     return s;
@@ -245,6 +250,13 @@ for (const inp of document.querySelectorAll('.sv-corte')) {
 }
 for (const b of document.querySelectorAll('.sv-hoy')) b.addEventListener('click', () => { const c = window.SV.hoy(); dash.setParams({ corte: c, semana: window.SV.semDe(c) }); });
 for (const b of document.querySelectorAll('.sv-sem')) b.addEventListener('click', () => dash.setParams({ semana: b.dataset.sem }));
+// Recargar desde Zoho Books las ventas de hoy (y del día de corte), y llevar el corte a hoy
+for (const b of document.querySelectorAll('.sv-refresh')) b.addEventListener('click', () => {
+  const h = window.SV.hoy();
+  const ids = new Set(['z_12' + h.slice(8, 10), 'z_12' + window.SV.corte().slice(8, 10)]);
+  dash.setParams({ corte: h, semana: window.SV.semDe(h) });
+  for (const id of ids) if (window.SV_DIAS.includes(id)) dash.refresh(id);
+});
 dash.onData(() => {
   for (const inp of document.querySelectorAll('.sv-corte')) if (inp !== document.activeElement) inp.value = window.SV.corte();
   for (const b of document.querySelectorAll('.sv-sem')) b.setAttribute('aria-pressed', String(b.dataset.sem === window.SV.semana()));

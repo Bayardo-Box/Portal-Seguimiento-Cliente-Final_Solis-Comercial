@@ -4,7 +4,7 @@ const delCorte = () => (S.filas('desempeno') || []).filter((r) => r.fecha === S.
 
 dash.draw('fecha', (el) => {
   const d = new Date(S.corte() + 'T12:00:00Z');
-  el.textContent = S.DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de noviembre';
+  el.textContent = S.DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de diciembre';
 });
 
 dash.draw('kpi', (el) => {
@@ -134,7 +134,7 @@ const ejeY = (svg, y, x0, x1) => {
 };
 const margenIzq = (svg, max) => { const p = svg.append('text').attr('font-size', 11).text(d3.format('$,.0f')(max)); const w = p.node().getComputedTextLength(); p.remove(); return w + 10; };
 
-// Base común de los dos gráficos del mes (1 al 30): mismo eje de días y mismo margen izquierdo
+// Base común de los dos gráficos del mes (1 al 31): mismo eje de días y mismo margen izquierdo
 const mesBase = (el, H, mt) => {
   const rows = (S.filas('calendario') || []).filter((r) => r.ejecutivo === S.ej());
   if (!rows.length) return null;
@@ -151,7 +151,7 @@ const mesBase = (el, H, mt) => {
   const lineaCorte = () => { if (xc != null) svg.append('line').attr('x1', xc + x.bandwidth() + pad).attr('x2', xc + x.bandwidth() + pad).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3'); };
   return { rows, W, H, m, svg, x, pad, corte, lineaCorte };
 };
-const tituloDia = (r) => r.dia + ' ' + Number(r.fecha.slice(8, 10)) + ' nov';
+const tituloDia = (r) => r.dia + ' ' + Number(r.fecha.slice(8, 10)) + ' dic';
 
 dash.draw('cacum', (el) => {
   el.replaceChildren();
@@ -219,7 +219,7 @@ dash.draw('mapa', (el) => {
   el.replaceChildren();
   const des = S.filas('desempeno') || [];
   const luzDes = new Map(des.map((r) => [r.fecha + '|' + r.ejecutivo, r.semaforo]));
-  const rows = (S.filas('calendario') || []).filter((r) => r.tipo === 'ejecutivo').map((r) => ({ ...r, semaforo: luzDes.get(r.fecha + '|' + r.ejecutivo) || r.semaforo }));
+  const rows = (S.filas('calendario') || []).filter((r) => r.tipo === 'ejecutivo').map((r) => ({ ...r, semaforo: luzDes.get(r.fecha + '|' + r.ejecutivo) || r.semaforo, sinCuota: !(r.plan_dia > 0) }));
   if (!rows.length) return;
   const corte = S.corte();
   const nombres = [...new Set(rows.map((r) => r.ejecutivo))];
@@ -239,13 +239,13 @@ dash.draw('mapa', (el) => {
   svg.append('g').selectAll('text').data(fechas.filter((f, i) => i % every === 0)).join('text').attr('x', (f) => x(f) + cw / 2).attr('y', 24).attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', 'var(--color-fg-muted)').text((f) => String(Number(f.slice(8, 10))));
   const cells = svg.append('g').selectAll('rect').data(rows).join('rect')
     .attr('x', (r) => x(r.fecha) + 1).attr('y', (r) => y(r.ejecutivo) + 1).attr('width', Math.max(1, cw - 2)).attr('height', ch - 2).attr('rx', 3)
-    .style('fill', (r) => (r.dia === 'Domingo' ? (r.fecha <= corte && r.venta_dia > 0 ? 'color-mix(in srgb, #2F6FB5 35%, transparent)' : 'color-mix(in srgb, var(--color-fg) 4%, transparent)') : r.fecha > corte ? 'color-mix(in srgb, var(--color-fg) 9%, transparent)' : S.luzColor(r.semaforo)))
-    .style('stroke', (r) => (r.dia === 'Domingo' ? 'color-mix(in srgb, var(--color-fg) 14%, transparent)' : 'none'))
+    .style('fill', (r) => (r.sinCuota ? (r.fecha <= corte && r.venta_dia > 0 ? 'color-mix(in srgb, #2F6FB5 35%, transparent)' : 'color-mix(in srgb, var(--color-fg) 4%, transparent)') : r.fecha > corte ? 'color-mix(in srgb, var(--color-fg) 9%, transparent)' : S.luzColor(r.semaforo)))
+    .style('stroke', (r) => (r.sinCuota ? 'color-mix(in srgb, var(--color-fg) 14%, transparent)' : 'none'))
     .style('stroke-dasharray', '2 2')
-    .style('opacity', (r) => (r.fecha > corte || r.dia === 'Domingo' ? 1 : 0.85));
-  if (cw >= 30) svg.append('g').selectAll('text').data(rows.filter((r) => r.fecha <= corte && r.dia !== 'Domingo')).join('text').attr('x', (r) => x(r.fecha) + cw / 2).attr('y', (r) => y(r.ejecutivo) + ch / 2).attr('dy', '0.32em').attr('text-anchor', 'middle').attr('font-size', 9).attr('fill', '#fff').style('pointer-events', 'none').text((r) => d3.format('.0%')(Math.min(9.99, r.pct_dia || 0)));
+    .style('opacity', (r) => (r.fecha > corte || r.sinCuota ? 1 : 0.85));
+  if (cw >= 30) svg.append('g').selectAll('text').data(rows.filter((r) => r.fecha <= corte && !r.sinCuota)).join('text').attr('x', (r) => x(r.fecha) + cw / 2).attr('y', (r) => y(r.ejecutivo) + ch / 2).attr('dy', '0.32em').attr('text-anchor', 'middle').attr('font-size', 9).attr('fill', '#fff').style('pointer-events', 'none').text((r) => d3.format('.0%')(Math.min(9.99, r.pct_dia || 0)));
   const t = S.tip(el);
-  cells.on('mousemove', (ev, r) => { const [px, py] = d3.pointer(ev, el); S.showTip(el, t, px, py, r.ejecutivo + ' · ' + r.dia + ' ' + Number(r.fecha.slice(8, 10)) + ' nov', r.dia === 'Domingo' ? [[null, 'Meta', 'sin cuota (domingo)'], [null, 'Venta', r.fecha > corte ? 'por venir' : S.usd(r.venta_dia)]] : [[null, 'Meta', S.usd(r.plan_dia)], [null, 'Venta', r.fecha > corte ? 'por venir' : S.usd(r.venta_dia)], [null, 'Cumplimiento', r.fecha > corte ? '—' : S.pct(r.pct_dia)]]); })
+  cells.on('mousemove', (ev, r) => { const [px, py] = d3.pointer(ev, el); S.showTip(el, t, px, py, r.ejecutivo + ' · ' + r.dia + ' ' + Number(r.fecha.slice(8, 10)) + ' dic', r.sinCuota ? [[null, 'Meta', r.dia === 'Domingo' ? 'sin cuota (domingo)' : r.fecha === '2026-12-25' ? 'sin cuota (feriado)' : 'sin plan asignado'], [null, 'Venta', r.fecha > corte ? 'por venir' : S.usd(r.venta_dia)]] : [[null, 'Meta', S.usd(r.plan_dia)], [null, 'Venta', r.fecha > corte ? 'por venir' : S.usd(r.venta_dia)], [null, 'Cumplimiento', r.fecha > corte ? '—' : S.pct(r.pct_dia)]]); })
     .on('mouseleave', () => { t.hidden = true; });
 });
 

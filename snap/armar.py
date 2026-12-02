@@ -73,7 +73,7 @@ F = json.loads(leer('src/plan/fuentes.json'))
 logo = F['logo']['filas'][0]['imagen']
 for n in ['calculos', 'dibujos', 'pdf']:
     shutil.copy(f'src/plan/{n}.js', f'tableros/plan-{n}.js')
-escribir('tableros/plan.html', pagina('Plan de Ventas · Noviembre 2026 · Solís Comercial', F, leer('src/plan/pagina.html'), [],
+escribir('tableros/plan.html', pagina('Plan de Ventas · Diciembre 2026 · Solís Comercial', F, leer('src/plan/pagina.html'), [],
                                       ['plan-calculos.js', 'plan-dibujos.js', 'plan-pdf.js']))
 
 # ---- Cashback

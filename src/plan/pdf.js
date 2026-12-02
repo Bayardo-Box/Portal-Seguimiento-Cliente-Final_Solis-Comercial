@@ -46,9 +46,9 @@
   };
   const luz = (l) => (l === 'Verde' || l === 'Libre' || l === 'Habilitado' ? C.ok : l === 'Amarillo' || l === 'Pendiente' ? C.warn : l === 'Rojo' || l === 'Bloqueado' ? C.bad : null);
   const luzT = (l) => (l === 'Verde' || l === 'Libre' ? C.okT : l === 'Amarillo' ? C.warnT : l === 'Rojo' ? C.badT : null);
-  const RANGO = { 'Semana 1': '2–7 nov', 'Semana 2': '9–14 nov', 'Semana 3': '16–21 nov', 'Semana 4': '23–28 nov', 'Semana 5': '30 nov' };
+  const RANGO = { 'Semana 1': '1–5 dic', 'Semana 2': '7–12 dic', 'Semana 3': '14–19 dic', 'Semana 4': '21–26 dic', 'Semana 5': '28–31 dic' };
   const POLITICA = [
-    ['1. Elegibilidad', 'Los beneficios aplican solo al ejecutivo que alcance como mínimo el 35% de su plan mensual al corte del 15 de noviembre; hasta esa fecha quedan condicionados y, a partir del 16, no se otorgan a quien no lo haya logrado.'],
+    ['1. Elegibilidad', 'Los beneficios aplican solo al ejecutivo que alcance como mínimo el 35% de su plan mensual al corte del 15 de diciembre; hasta esa fecha quedan condicionados y, a partir del 16, no se otorgan a quien no lo haya logrado.'],
     ['2. Ejecutivo Senior', 'Al cumplir su cuota diaria puede retirarse de la jornada. Si cumple su cuota diaria cuatro días de lunes a viernes, puede tomar el sábado libre con goce de cumplimiento.'],
     ['3. Junior y Atención al Cliente', 'Si completa su cuota diaria antes de las 4:00 p. m., puede retirarse a partir de esa hora. Con cuatro días consecutivos de cuota cumplida (lunes a viernes) puede salir el sábado a las 3:00 p. m.'],
     ['4. Medición y semáforo', 'Facturas de Zoho Books a nombre de cada ejecutivo, sin anuladas ni borradores. Diario: verde ≥ 100% de la cuota, amarillo 70–99%, rojo < 70%. Ritmo mensual: verde ≥ 100% de lo esperado, amarillo 90–99%, rojo < 90%.'],
@@ -112,7 +112,7 @@
     return y + hh + rows.length * rh;
   };
 
-  const fechaLarga = (f) => { const d = new Date(f + 'T12:00:00Z'); return S.DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de noviembre de 2026'; };
+  const fechaLarga = (f) => { const d = new Date(f + 'T12:00:00Z'); return S.DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de diciembre de 2026'; };
   const titulo = (P, x, y, s) => { P.rect(x, y + 1, 2.5, 10, C.red); P.text(x + 7, y + 9.5, s, { size: 9, bold: true, color: C.navy }); };
 
   const construir = (logo) => {
@@ -130,7 +130,7 @@
     P.rect(M, M + 54, W - 2 * M, 2.5, C.red);
     P.rect(M + 8, M + 7, 74, 40, C.blanco);
     if (logo) { const k = logo.w / logo.h; let h = 36, w = h * k; if (w > 68) { w = 68; h = w / k; } P.image(M + 8 + (74 - w) / 2, M + 7 + (40 - h) / 2, w, h); }
-    P.text(M + 94, M + 25, 'Plan de Ventas · Noviembre 2026', { size: 15, bold: true, color: C.blanco });
+    P.text(M + 94, M + 25, 'Plan de Ventas · Diciembre 2026', { size: 15, bold: true, color: C.blanco });
     P.text(M + 94, M + 42, 'Corte al ' + fechaLarga(corte) + '   ·   Plan ' + S.usd(tot.plan_mensual) + '   ·   Ritmo ' + S.pct(tot.pct_ritmo) + ' (' + tot.semaforo_mes + ')   ·   Proyección de cierre ' + S.usd(tot.proyeccion), { size: 8, color: [0.86, 0.9, 0.95] });
     const ahora = new Date(Date.now() - 6 * 3600e3).toISOString();
     P.text(W - M - 8, M + 14, 'Generado ' + ahora.slice(8, 10) + '/' + ahora.slice(5, 7) + '/' + ahora.slice(0, 4) + ' ' + ahora.slice(11, 16), { size: 6.5, color: [0.78, 0.84, 0.92], align: 'right' });
@@ -207,7 +207,7 @@
     // Tabla maestra
     const ty = 292;
     titulo(P, M, ty, 'Tabla maestra de desempeño · ' + fechaLarga(corte));
-    const condTxt = (r) => (r.tipo === 'ejecutivo' ? r.condicion + ' (' + S.pct(r.logro_quincena) + ')' : r.condicion);
+    const condTxt = (r) => (r.tipo === 'ejecutivo' && r.logro_quincena != null ? r.condicion + ' (' + S.pct(r.logro_quincena) + ')' : r.condicion);
     const finTabla = tabla(P, M, ty + 14, [
       { t: 'Ejecutivo', w: 110, f: (r) => r.ejecutivo },
       { t: 'Sucursal', w: 58, f: (r) => r.sucursal },
@@ -256,7 +256,7 @@
     // Pie
     P.line(M, 598, W - M, 598, C.linea, 0.5);
     P.text(M, 606, 'Solís Comercial · Fuente: facturas de Zoho Books por vendedor (sin anuladas ni borradores) · Montos en USD', { size: 6, color: C.gris });
-    P.text(W - M, 606, 'Plan de Ventas noviembre 2026 · $430,000 · 1ª quincena 35% / 2ª quincena 65%', { size: 6, color: C.gris, align: 'right' });
+    P.text(W - M, 606, 'Plan de Ventas diciembre 2026 · $560,000 · 1ª quincena 35% / 2ª quincena 65%', { size: 6, color: C.gris, align: 'right' });
     return P.ops.join('\n');
   };
 
@@ -328,7 +328,7 @@
       try {
         const logo = await logoJpeg().catch(() => null);
         const bytes = armar(construir(logo), logo);
-        await descargas.save({ filename: 'Plan_de_Ventas_Nov2026_corte_' + S.corte() + '.pdf', data: bytes });
+        await descargas.save({ filename: 'Plan_de_Ventas_Dic2026_corte_' + S.corte() + '.pdf', data: bytes });
         estado('');
       } catch (e) {
         estado(e && e.code === 'declined' ? '' : 'error');
