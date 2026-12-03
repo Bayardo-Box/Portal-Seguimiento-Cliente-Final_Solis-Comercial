@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-03T07:48:32-06:00",
+ "generado": "2026-12-03T08:48:12-06:00",
  "tableros": {
   "plan": {
    "nombre": "Plan de Ventas",
@@ -38,11 +38,11 @@
     },
     {
      "f": "facturas_2026-12.json.gz",
-     "bytes": 3444,
-     "sha": "679d4493d933"
+     "bytes": 3446,
+     "sha": "6978a0fc7c18"
     }
    ],
-   "corte": "2026-12-03T07:48:32-06:00"
+   "corte": "2026-12-03T08:48:12-06:00"
   },
   "ventas": {
    "nombre": "Dashboard de Ventas",
@@ -80,8 +80,8 @@
     },
     {
      "f": "facturas_2026-12.json.gz",
-     "bytes": 3444,
-     "sha": "679d4493d933"
+     "bytes": 3446,
+     "sha": "6978a0fc7c18"
     },
     {
      "f": "lineas.json",
@@ -89,7 +89,7 @@
      "sha": "5c9166a0ff6d"
     }
    ],
-   "corte": "2026-12-03T07:48:32-06:00"
+   "corte": "2026-12-03T08:48:12-06:00"
   },
   "winback": {
    "nombre": "Recontacto de Clientes",
@@ -97,13 +97,13 @@
    "archivos": [
     {
      "f": "wb_fac.json.gz",
-     "bytes": 516790,
-     "sha": "6e129ee34869"
+     "bytes": 516791,
+     "sha": "f85a541fa488"
     },
     {
      "f": "wb_pot.json.gz",
      "bytes": 348246,
-     "sha": "5204689649b7"
+     "sha": "eac7218c5e80"
     },
     {
      "f": "wb_may.json.gz",
@@ -113,20 +113,20 @@
     {
      "f": "wb_task.json.gz",
      "bytes": 182490,
-     "sha": "2bfebba47bbc"
+     "sha": "63e774a5f677"
     },
     {
      "f": "wb_call.json.gz",
-     "bytes": 5930,
-     "sha": "30661b2fe5b3"
+     "bytes": 5928,
+     "sha": "bf7749e6d4e3"
     },
     {
      "f": "wb_deal.json.gz",
-     "bytes": 215500,
-     "sha": "c137b51b570e"
+     "bytes": 215497,
+     "sha": "08092acba99d"
     }
    ],
-   "corte": "2026-12-03T07:48:32-06:00"
+   "corte": "2026-12-03T08:48:12-06:00"
   },
   "cashback": {
    "nombre": "Cashback",
@@ -164,16 +164,16 @@
     },
     {
      "f": "facturas_2026-12.json.gz",
-     "bytes": 3444,
-     "sha": "679d4493d933"
+     "bytes": 3446,
+     "sha": "6978a0fc7c18"
     },
     {
      "f": "cashback.json.gz",
-     "bytes": 49871,
-     "sha": "390270035cec"
+     "bytes": 49828,
+     "sha": "7663e7eace03"
     }
    ],
-   "corte": "2026-12-03T07:48:32-06:00"
+   "corte": "2026-12-03T08:48:12-06:00"
   }
  }
 }
