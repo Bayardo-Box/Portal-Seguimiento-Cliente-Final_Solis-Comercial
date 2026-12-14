@@ -15,7 +15,7 @@ solo lee archivos estáticos del mismo sitio. Zoho lo lee únicamente la tarea p
 
 ## Estructura
 ```
-index.html              Hub (4 accesos a tableros/*.html)
+index.html              Hub (4 accesos: plan, ventas, control, cashback)
 tableros/*.html         Interfaz (no cambia entre cortes)
 tableros/conexion.js    Único punto de lectura: solo pide /datos/* del mismo sitio
 datos/*.json(.gz)       Datos de la foto (lo único que cambia en cada corte)
@@ -43,4 +43,12 @@ Si quieres menos corridas, cambia también la hora de la tarea programada.
 ## Límites conocidos
 - El botón «Actualizar» de los tableros dentro de Claude no publica en la web; la web solo cambia con un corte o con «actualizar ahora».
 - Cambios de diseño de Plan de Ventas y Cashback se sincronizan a pedido.
-- Win-Back en la web es de consulta (sin asignar ni notas).
+- Win-Back en la web es de consulta (sin asignar ni notas). Desde el 14/12/2026 no tiene botón en el Hub,
+  pero `tableros/winback.html` y sus datos (`wb_*`) se siguen actualizando en cada corte.
+- Control y Seguimiento Operativo (`tableros/control.html`) es una foto congelada del tablero de Claude: sus datos van
+  dentro de la página y no cambian con los cortes. Para renovarla, reemplazar `src/originales/control.html` por el HTML
+  del artifact y correr `snap/armar.py`. La pestaña «Comisiones e incentivos» NO se publica (`OCULTAR_COMISIONES` en
+  `snap/armar.py`): en cada armado se quitan del HTML la pestaña, el modelo de bonificación y el código que calcula los
+  incentivos, así que tampoco se pueden ver en el código fuente. La fuente completa queda en `src/originales/`.
+  Si una fuente nueva no permite quitarla con seguridad, `armar.py` deja la página anterior y avisa;
+  `verificar.py` falla si la pestaña llegara a aparecer.

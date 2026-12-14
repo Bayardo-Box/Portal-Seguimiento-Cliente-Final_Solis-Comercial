@@ -5,6 +5,7 @@ guarda una copia de datos en `datos/` y la sube a GitHub; Cloudflare Pages publi
 Los tableros (`tableros/*.html`) son copias fieles de los de Claude: no se tocan en una actualización.
 
 Reglas:
+- Control y Seguimiento Operativo se publica sin «Comisiones e incentivos» (`OCULTAR_COMISIONES` en `snap/armar.py`). No lo cambies en una actualización: solo el administrador puede pedir mostrarla.
 - Nunca escribas a mano una respuesta grande de Zoho. Las respuestas grandes quedan guardadas en un
   archivo (`/tmp/claude-tool-results/...` o `.../toolu_...json`): pasa esa ruta a `snap/zoho.py`.
 - Si una respuesta pequeña llega en pantalla (no en archivo), cópiala tal cual a un `.json` en `/tmp/snap/`.
