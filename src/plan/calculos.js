@@ -33,7 +33,7 @@ dash.calc('ventas_dic', {
   title: 'Ventas de diciembre por ejecutivo',
   description: 'Facturas de diciembre sin anuladas ni borradores, acreditadas a cada ejecutivo del plan por su nombre de vendedor en Zoho Books.',
   fn: (...dias_de_diciembre) => {
-    const EJ = { 'Ana Molina Zelaya': 'Ana Molina', 'David Steven Betancourt': 'David Betancourt', 'Deyling Jorlenne Villanueva Aburto': 'Deyling Villanueva', 'Jassuara Huembes': 'Jassuara Huembes', 'Nahum estrada Herrera': 'Nahum Estrada', 'Brandon Hernández': 'Brandon Hernández', 'ATENCION AL CLIENTE': 'Atención al Cliente', 'Michelle Paladino': 'Michelle Paladino', 'Angie Cristina Aguirre Perez': 'Angie Aguirre', 'ARI STORE': 'Vendedor Ari Store', 'David Pravia': 'David Pravia' };
+    const EJ = { 'Ana Molina Zelaya': 'Ana Molina', 'David Steven Betancourt': 'David Betancourt', 'Deyling Jorlenne Villanueva Aburto': 'Deyling Villanueva', 'Jassuara Huembes': 'Jassuara Huembes', 'Nahum estrada Herrera': 'Nahum Estrada', 'Brandon Hernández': 'Brandon Hernández', 'ATENCION AL CLIENTE': 'Atención al Cliente', 'Michelle Paladino': 'Michelle Paladino', 'ARI STORE': 'Vendedor Ari Store', 'David Pravia': 'David Pravia' };
     return dias_de_diciembre.flat()
       .filter((f) => f.estado !== 'void' && f.estado !== 'draft' && EJ[f.vendedor])
       .map((f) => ({ factura: f.factura, fecha: f.fecha, hora: String(f.creada || '').slice(0, 10) === f.fecha ? String(f.creada).slice(11, 16) : '23:59', ejecutivo: EJ[f.vendedor], total: Number(f.total) }));
