@@ -47,5 +47,8 @@ Si quieres menos corridas, cambia también la hora de la tarea programada.
   pero `tableros/winback.html` y sus datos (`wb_*`) se siguen actualizando en cada corte.
 - Control y Seguimiento Operativo (`tableros/control.html`) es una foto congelada del tablero de Claude: sus datos van
   dentro de la página y no cambian con los cortes. Para renovarla, reemplazar `src/originales/control.html` por el HTML
-  del artifact y correr `snap/armar.py`. La pestaña «Comisiones e incentivos» está oculta (`OCULTAR_COMISIONES` en
-  `snap/armar.py`); su contenido sigue dentro del HTML publicado.
+  del artifact y correr `snap/armar.py`. La pestaña «Comisiones e incentivos» NO se publica (`OCULTAR_COMISIONES` en
+  `snap/armar.py`): en cada armado se quitan del HTML la pestaña, el modelo de bonificación y el código que calcula los
+  incentivos, así que tampoco se pueden ver en el código fuente. La fuente completa queda en `src/originales/`.
+  Si una fuente nueva no permite quitarla con seguridad, `armar.py` deja la página anterior y avisa;
+  `verificar.py` falla si la pestaña llegara a aparecer.

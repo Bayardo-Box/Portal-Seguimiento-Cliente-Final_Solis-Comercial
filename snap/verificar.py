@@ -15,6 +15,10 @@ for f in ['index.html'] + sorted(glob.glob(os.path.join(RAIZ, 'tableros', '*.htm
     for m in re.finditer(r'''(?:fetch|open)\(\s*['"`](https?://[^'"`]+)''', t):
         mal.append(f'{n}: llamada a {m.group(1)}')
     if re.search(r'zohoapis\.|accounts\.zoho|/api/v3|/crm/v\d', t): mal.append(f'{n}: apunta a la API de Zoho')
+# Comisiones e incentivos no se publica (OCULTAR_COMISIONES en snap/armar.py)
+cc = os.path.join(RAIZ, 'tableros', 'control.html')
+if os.path.exists(cc) and re.search(r"data-tab='bono'|id='tab-bono'|dash\.calc\('bono'|Modelo de bonificaci", open(cc, encoding='utf-8').read()):
+    mal.append('tableros/control.html: contiene la pestaña Comisiones e incentivos (debe estar oculta)')
 h = open(os.path.join(RAIZ, '_headers'), encoding='utf-8').read()
 if "connect-src 'self'" not in h: mal.append("_headers: falta connect-src 'self'")
 man = json.load(open(os.path.join(RAIZ, 'datos', 'manifest.json'), encoding='utf-8'))

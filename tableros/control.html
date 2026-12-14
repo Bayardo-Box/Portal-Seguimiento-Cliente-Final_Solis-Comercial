@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Centro de Control Operativo · Seguimiento Comercial y Operativo</title>
-<meta name="claude:search" content="Dashboard mensual de seguimiento comercial y operativo con tema oscuro tipo centro de control. Se elige el mes y la sucursal y se recorren pestañas de rentabilidad y márgenes, embudo CRM, SalesIQ y presencia digital, asistencia y puntualidad, y comisiones. Tarjetas KPI con sparklines, medidor de tiempo de respuesta y tablas por asesor.">
+<meta name="claude:search" content="Dashboard mensual de seguimiento comercial y operativo con tema oscuro tipo centro de control. Se elige el mes y la sucursal y se recorren pestañas de rentabilidad y márgenes, embudo CRM, SalesIQ y presencia digital, y asistencia y puntualidad. Tarjetas KPI con sparklines, medidor de tiempo de respuesta y tablas por asesor.">
 <style>
 :root{color-scheme:light;--font-anthropic-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;--color-fg:#1F2430;--color-fg-muted:#5F6673;--color-panel:#FFFFFF;--color-bg:#F7F8FA;--color-border-line:#E1E4EA;--color-ok:#0F7B5F;--color-bad:#C62828;--color-warn:#B26A00;--cds-gap-xl:28px;--cds-gap-lg:18px;--cds-gap-md:12px;--cds-gap-sm:8px;--cds-radius:8px;--cds-pad-lg:18px;--cds-pad-md:12px;--cds-font-size-title:1.6rem;--cds-font-size-heading:1.2rem;--cds-font-size-body:15px;--cds-font-size-caption:12.5px;--cds-font-weight-medium:600;--cds-surface-popover:#FFFFFF;--cds-border:#D5D9E0;--cds-shadow-popover:0 6px 18px rgba(16,24,40,.16);--cds-text-secondary:#4A5160;--cds-chart-reference:#7A8190;--cds-chart-grid:#E6E8EC;--cds-chart-muted:#B4B2A9}
 html,body{margin:0;background:#F1F3F6}
@@ -535,7 +535,6 @@ body{padding:0}
 @media print{.cc-side,.cc-top,.cc-tabs,.cc-filters{display:none}.cc-panel{break-inside:auto}}
 .sc-hero-v,.sc-casc-v,.sc-stat-v,.sc-tile-v,.sc-plat-v,.sc-etq-m,.sc-etq-tot b,.sc-efect-big,.sc-efect-t,.sc-gauge-t,.sc-brand h1{font-family:var(--font-anthropic-sans)!important;font-weight:650!important;letter-spacing:-.01em}
 
-/* Tabla de incentivo por asesor: completa en pantalla, sin scroll horizontal */
 #bono-detalle .sc-tw{overflow-x:visible}
 .sc-bono-t{min-width:0!important;width:100%;font-size:11.5px}
 .sc-bono-t th{padding:8px 4px;font-size:11px}
@@ -563,9 +562,6 @@ body{padding:0}
 .sc-bt-ttc b,.sc-bono-t tfoot td.sc-bt-ttc{font-family:inherit!important;font-weight:700}
 
 </style>
-<style>/* Comisiones e incentivos: oculto en la web por ahora */
-[data-tab='bono'],[data-goto='bono'],#tab-bono,.cc-card:has(>[data-draw='rx-bono']){display:none!important}
-</style>
 </head>
 <body>
 <div class='cc'>
@@ -576,7 +572,6 @@ body{padding:0}
 <button class='cc-sb' data-tab='crm' title='CRM y datos clave'><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='1.8'><path d='M3 4h18l-7 8v6l-4 2v-8z'/></svg></button>
 <button class='cc-sb' data-tab='siq' title='SalesIQ y presencia digital'><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='1.8'><path d='M4 5h16v11H8l-4 4zM8 9h8M8 12h5'/></svg></button>
 <button class='cc-sb' data-tab='asis' title='Asistencia y puntualidad'><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='1.8'><path d='M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4'/></svg></button>
-<button class='cc-sb' data-tab='bono' title='Comisiones e incentivos'><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='1.8'><path d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z'/></svg></button>
 </nav>
 <div class='cc-main'>
 <header class='cc-top'>
@@ -599,7 +594,6 @@ body{padding:0}
 <button role='tab' data-tab='crm'>2. CRM y datos clave</button>
 <button role='tab' data-tab='siq'>3. SalesIQ y presencia digital</button>
 <button role='tab' data-tab='asis'>4. Asistencia y puntualidad</button>
-<button role='tab' data-tab='bono'>5. Comisiones e incentivos</button>
 </div>
 
 <p class='sc-empty' id='sin-datos' hidden>No hay datos para el período seleccionado.</p>
@@ -633,7 +627,6 @@ body{padding:0}
 <div class='cc-asis-grid'>
 <div class='cc-card'><div class='cc-card-t'>Matriz de asistencia del equipo</div><div data-draw='rx-asis'>—</div></div>
 <div class='cc-card'><div class='cc-card-t'>Ranking de asistencia por asesor</div><div data-draw='rx-rank'>—</div></div>
-<div class='cc-card'><div class='cc-card-t'>Incentivos del mes</div><div data-draw='rx-bono'>—</div></div>
 </div>
 </div>
 </section>
@@ -777,46 +770,6 @@ body{padding:0}
 </div>
 </section>
 
-<section class='cc-panel sc-sec' id='tab-bono' data-panel='bono-oculto' hidden>
-<div id='bono-modelo' class='sc-card'><h3 class='sc-sub'>Modelo de bonificación</h3><p class='sc-desc'>Bono máximo de <b>US$310</b> por asesor, calculado con los resultados individuales del mes elegido (al corte si el mes está en curso). Si un indicador no aplica al puesto o no tiene datos, su peso se reparte entre los demás indicadores del mismo bloque. Cada indicador <b>operativo</b> incumplido (0 % de pago) resta <b>US$10</b> del bono total del asesor, con un mínimo de US$0; no aplica a los indicadores financieros. Atención al Cliente (Danay Reyes Benavides y María Fernanda Cisnero) se calcula en una sola fila "Atención al Cliente": el bloque financiero usa una tabla propia por % de cumplimiento (96–100 % US$300 · 80–95 % US$150 · 50–79 % US$80 · menos de 50 % no paga) y el bloque operativo combina el promedio de ambas en asistencia, evaluación, chat y publicaciones.</p>
-<div class='sc-bm-grid'>
-<div class='sc-bm sc-bm-fin'>
-<div class='sc-bm-h'><span class='sc-bm-t'>Resultados financieros</span><span class='sc-bm-w'>70 % · US$217</span></div>
-<div class='sc-bm-gate'>Se activa con venta acumulada ≥ <b>US$20,000</b> o cumplimiento del plan ≥ <b>80 %</b>. Excepción: si el plan individual es menor a US$20,000 y el asesor llega a <b>100 %</b> de su plan sin alcanzar los US$20,000 en venta, el bono financiero paga al <b>50 %</b> del resultado.</div>
-<table class='sc-bm-t2'><thead><tr><th>Indicador</th><th>Peso</th><th>US$</th><th>Criterio de pago</th></tr></thead><tbody>
-<tr><td>Cumplimiento del plan</td><td>40 %</td><td>124.00</td><td>Proporcional al logro desde 80 % (tope 100 %); bajo 80 % no paga</td></tr>
-<tr><td>Margen bruto</td><td>15 %</td><td>46.50</td><td>≥ 18 % paga 100 % · 15–18 % paga 50 % · &lt; 15 % no paga</td></tr>
-<tr><td>Efectividad en cierres (CRM)</td><td>10 %</td><td>31.00</td><td>Monto ganado ÷ total ≥ 50 % paga 100 % · 40–50 % paga 50 %</td></tr>
-<tr><td>Calidad de facturación</td><td>5 %</td><td>15.50</td><td>0 facturas anuladas 100 % · 1 o más anuladas no paga (sin tolerancia)</td></tr>
-</tbody></table></div>
-<div class='sc-bm sc-bm-op'>
-<div class='sc-bm-h'><span class='sc-bm-t'>Resultados operativos</span><span class='sc-bm-w'>30 % · US$93</span></div>
-<div class='sc-bm-gate'>Se activa con venta acumulada ≥ <b>US$20,000</b>. No es opcional: aunque no se active, cada indicador de este bloque incumplido (0 % de pago) resta US$10 del bono total; si se activa, se paga con los mismos criterios.</div>
-<table class='sc-bm-t2'><thead><tr><th>Indicador</th><th>Peso</th><th>US$</th><th>Criterio de pago</th></tr></thead><tbody>
-<tr><td>Asistencia y puntualidad (People)</td><td>6 %</td><td>18.60</td><td>Asistencia ≥ 95 % y ≤ 3 tardías 100 % · ≥ 90 % y ≤ 3 tardías 50 %</td></tr>
-<tr><td>Evaluación de atención (Survey)</td><td>8 %</td><td>24.80</td><td>Puntaje ≥ 90 paga 100 % · 80–90 paga 50 %</td></tr>
-<tr><td>Respuesta en chat (SalesIQ)</td><td>6 %</td><td>18.60</td><td>1ª respuesta mediana ≤ 10 min 100 % · ≤ 15 min 50 %</td></tr>
-<tr><td>Publicaciones digitales (Creator)</td><td>10 %</td><td>31.00</td><td>≥ promedio del equipo 100 % · ≥ 80 % del promedio 50 %</td></tr>
-</tbody></table></div>
-<div class='sc-bm sc-bm-pot'>
-<div class='sc-bm-h'><span class='sc-bm-t'>Potenciadores · bonos adicionales</span><span class='sc-bm-w'>se suman al bono base</span></div>
-<div class='sc-pot-grid'>
-<div class='sc-pot'><span class='sc-pot-k'>Meta 100 % · Senior</span><b>C$1,500</b><span>Cumplimiento del plan ≥ 100 %</span></div>
-<div class='sc-pot'><span class='sc-pot-k'>Meta 100 % · Junior</span><b>C$800</b><span>Cumplimiento del plan ≥ 100 %</span></div>
-<div class='sc-pot'><span class='sc-pot-k'>Ventas acumuladas +US$40k</span><b>US$50</b><span>Venta del mes ≥ US$40,000</span></div>
-<div class='sc-pot'><span class='sc-pot-k'>Ventas acumuladas +US$50k</span><b>US$100</b><span>Venta del mes ≥ US$50,000 (reemplaza al de US$40k)</span></div>
-</div></div>
-</div></div>
-
-<div id='bono-resumen'><h3 class='sc-sub'>Resumen de incentivos del mes</h3>
-<div class='sc-plat-grid' data-draw='bono-cards'>—</div></div>
-
-<div class='sc-card' id='bono-detalle'><h3 class='sc-sub'>Incentivo por asesor</h3><p class='sc-desc'>Cada indicador muestra su resultado y el % que paga (100 %, 50 %, 0 % o N/A). El bloque se paga solo si se cumple su condición de activación.</p>
-<div class='sc-tw sc-crm-tw'><table class='sc-t sc-bono-t'><thead>
-<tr><th rowspan='2' class='sc-bt-as'>Asesor</th><th rowspan='2'>Venta · Logro</th><th colspan='5' class='sc-bt-fin'>Financiero · 70 %</th><th colspan='5' class='sc-bt-op'>Operativo · 30 %</th><th rowspan='2' class='sc-bt-pot'>Potenciadores</th><th rowspan='2' class='sc-bt-tot'>Total incentivo</th></tr>
-<tr><th class='sc-bt-f'>Plan<small class='sc-bt-w'>40 %</small></th><th class='sc-bt-f'>Margen<small class='sc-bt-w'>15 %</small></th><th class='sc-bt-f'>CRM<small class='sc-bt-w'>10 %</small></th><th class='sc-bt-f'>Anuladas<small class='sc-bt-w'>5 %</small></th><th class='sc-bt-fs'>Bono fin.</th><th class='sc-bt-o'>Asistencia<small class='sc-bt-w'>6 %</small></th><th class='sc-bt-o'>Evaluación<small class='sc-bt-w'>8 %</small></th><th class='sc-bt-o'>Chat<small class='sc-bt-w'>6 %</small></th><th class='sc-bt-o'>Publicac.<small class='sc-bt-w'>10 %</small></th><th class='sc-bt-os'>Bono op.</th></tr>
-</thead><tbody data-draw='tabla-bono'></tbody><tfoot data-draw='tabla-bono-tot'></tfoot></table></div></div>
-</section>
 
 <details class='sc-foot' id='definiciones'><summary>Definiciones y umbrales de alerta</summary><ul>
 <li>Logro acumulado = venta acumulada ÷ plan acumulado proporcional al día. Alerta por debajo de <span data-draw='u' data-k='logro_min'>—</span> %.</li>
@@ -1125,78 +1078,6 @@ dash.calc('enc_tot', {
     return [{encuestas_linea: s('encuestas_linea'), encuestas_piso: s('encuestas_piso'),
       satisfaccion: wS ? Math.round(d3.sum(conS, (r) => num(r.satisfaccion_5) * ((num(r.encuestas_linea) || 0) + (num(r.encuestas_piso) || 0))) / wS * 100) / 100 : null,
       evaluaciones: s('evaluaciones'), evaluacion: wE ? r1(d3.sum(conE, (r) => num(r.evaluacion_100) * (num(r.evaluaciones) || 0)) / wE) : null}];
-  }
-});
-
-dash.calc('bono', {
-  inputs: ['kpi_asesor', 'crm_asesor_monto', 'operativo', 'enc_asesor', 'asistencia_p', 'digital_asesor_comp'],
-  fn: (kpis, crmM, oper, enc, asis, dig) => {
-    const B = {fin: 217, op: 93, gate_venta: 20000, gate_logro: 80};
-    const ops = delPeriodo(oper);
-    const crmBy = new Map((crmM || []).map((r) => [r.asesor, r]));
-    const opBy = new Map(ops.map((r) => [r.asesor, r]));
-    const encBy = new Map((enc || []).map((r) => [r.asesor, r]));
-    const asBy = new Map((asis || []).map((r) => [r.asesor, r]));
-    const digBy = new Map((dig || []).map((r) => [r.asesor, r]));
-    const pubAvg = (dig || []).length ? d3.mean(dig, (r) => r.actual) : null;
-    const personas = [];
-    (kpis || []).filter((k) => (k.plan != null || k.asesor === 'David Pravia') && k.asesor !== 'Ari Store (tienda)').forEach((k) => {
-      if (k.asesor === 'Atención al Cliente') {
-        personas.push({...k, asesor: 'Atención al Cliente', rol: 'Atención al Cliente', crmKey: 'Atención al Cliente', opKey: null, asKey: null});
-      } else personas.push({...k, rol: k.grupo, crmKey: k.asesor, opKey: k.asesor, asKey: k.asesor});
-    });
-    const sc = (v, full, half, dir) => v == null ? null : (dir === 'min' ? (v >= full ? 1 : v >= half ? 0.5 : 0) : (v <= full ? 1 : v <= half ? 0.5 : 0));
-    const bloque = (items, monto) => { const ap = items.filter((i) => i.s != null); const w = d3.sum(ap, (i) => i.w); return w ? monto * d3.sum(ap, (i) => i.s * i.w) / w : 0; };
-    return personas.map((p) => {
-      const logro = p.logro, venta = p.venta || 0;
-      const margen = p.venta && p.cmv != null ? r1(p.utilidad_bruta / p.venta * 100) : null;
-      const c = p.crmKey ? crmBy.get(p.crmKey) : null, efect = c ? c.efect : null;
-      const o = p.opKey ? opBy.get(p.opKey) : null, frt = o ? num(o.tiempo_respuesta_min) : null;
-      const e = p.asesor ? encBy.get(p.asesor) : null, evalv = e ? num(e.evaluacion_100) : null;
-      const a = p.asKey ? asBy.get(p.asKey) : null, asisv = a ? num(a.asistencia_pct) : null, tard = a ? num(a.llegadas_tardias) : null;
-      const dg = p.asesor ? digBy.get(p.asesor) : null, pubs = dg ? dg.actual : null;
-      const esATC = p.rol === 'Atención al Cliente';
-      const atcTier = (l) => l == null ? null : (l >= 96 ? 300 : l >= 80 ? 150 : l >= 50 ? 80 : 0);
-      const tierATC = esATC ? atcTier(logro) : null;
-      const avg2 = (x, y) => (x == null && y == null) ? null : (x == null ? y : (y == null ? x : r1((x + y) / 2)));
-      let asisv2 = asisv, tard2 = tard, evalv2 = evalv, frt2 = frt, pubs2 = pubs;
-      if (esATC) {
-        const aD = asBy.get('Danay Reyes Benavides'), aM = asBy.get('María Fernanda Cisnero');
-        asisv2 = avg2(aD ? num(aD.asistencia_pct) : null, aM ? num(aM.asistencia_pct) : null);
-        tard2 = avg2(aD ? num(aD.llegadas_tardias) : null, aM ? num(aM.llegadas_tardias) : null);
-        const eD = encBy.get('Danay Reyes Benavides'), eM = encBy.get('María Fernanda Cisnero');
-        evalv2 = avg2(eD ? num(eD.evaluacion_100) : null, eM ? num(eM.evaluacion_100) : null);
-        const oD = opBy.get('Danay Reyes Benavides'), oM = opBy.get('Atención al Cliente');
-        frt2 = avg2(oD ? num(oD.tiempo_respuesta_min) : null, oM ? num(oM.tiempo_respuesta_min) : null);
-        const dD = digBy.get('Danay Reyes Benavides'), dM = digBy.get('María Fernanda Cisnero');
-        pubs2 = avg2(dD ? dD.actual : null, dM ? dM.actual : null);
-      }
-      const f = [
-        {k: 'plan', w: 40, v: logro, s: esATC ? (tierATC == null ? null : tierATC / 300) : (logro == null ? null : (logro < 80 ? 0 : Math.min(logro, 100) / 100))},
-        {k: 'margen', w: 15, v: margen, s: sc(margen, 18, 15, 'min')},
-        {k: 'crm', w: 10, v: efect, s: sc(efect, 50, 40, 'min')},
-        {k: 'anul', w: 5, v: p.anuladas_cant, s: p.anuladas_cant == null ? null : (p.anuladas_cant === 0 ? 1 : 0)}];
-      const op = [
-        {k: 'asis', w: 6, v: asisv2, t: tard2, s: asisv2 == null ? null : ((tard2 || 0) > 3 ? 0 : asisv2 >= 95 ? 1 : asisv2 >= 90 ? 0.5 : 0)},
-        {k: 'eval', w: 8, v: evalv2, s: sc(evalv2, 90, 80, 'min')},
-        {k: 'chat', w: 6, v: frt2, s: sc(frt2, 10, 15, 'max')},
-        {k: 'pubs', w: 10, v: pubs2, s: (pubs2 == null || !pubAvg) ? null : (pubs2 >= pubAvg ? 1 : pubs2 >= 0.8 * pubAvg ? 0.5 : 0)}];
-      const finOn = esATC ? (tierATC != null && tierATC > 0) : (venta >= B.gate_venta || (logro != null && logro >= B.gate_logro));
-      const opOn = venta >= B.gate_venta;
-      const escalaFin = (!esATC && p.plan != null && p.plan < B.gate_venta && venta < B.gate_venta && logro != null && logro >= 100) ? 0.5 : 1;
-      const bf = esATC ? (tierATC || 0) : (finOn ? Math.round(bloque(f, B.fin) * escalaFin * 100) / 100 : 0);
-      const bo = opOn ? Math.round(bloque(op, B.op) * 100) / 100 : 0;
-      const g = String(p.rol || '');
-      const nivel = /Senior/i.test(g) ? 'Senior' : /Junior/i.test(g) ? 'Junior' : null;
-      const potMeta = (logro != null && logro >= 100 && nivel) ? (nivel === 'Senior' ? 1500 : 800) : 0;
-      const potVenta = esATC ? 0 : (venta >= 50000 ? 100 : venta >= 40000 ? 50 : 0);
-      const fails = op.filter((i) => i.s === 0).length;
-      const penal = fails * 10;
-      const base = Math.round((bf + bo) * 100) / 100;
-      return {asesor: p.asesor, rol: p.rol, nivel: nivel, venta: venta, logro: logro, fin: f, op: op, fin_on: finOn, op_on: opOn, bono_fin: bf, bono_op: bo, base: base, escala_fin: escalaFin,
-        atc_parte: esATC ? 'fin' : null,
-        pot_meta_cs: potMeta, pot_venta: potVenta, fails: fails, penal: penal, total: Math.max(0, Math.round((base + potVenta - penal) * 100) / 100), pub_avg: pubAvg};
-    }).sort((x, y) => y.total - x.total || (y.logro || 0) - (x.logro || 0));
   }
 });
 
@@ -1946,97 +1827,6 @@ dash.draw('op-cards', (el) => {
     {k: 'eval', t: 'Evaluación de atención', src: 'Survey', c: '#EF9F27', v: nv(E.evaluacion), u: '/ 100', f: 'n1', meta: `${S.fmt(nv(E.evaluaciones) || 0, 'n0')} evaluaciones`, bar: (v) => v / 100}]);
 });
 
-dash.draw('bono-cards', (el) => {
-  const d = dash.data('bono');
-  const rows = d.status === 'ok' && d.data ? d.data : [];
-  const n = rows.length, tot = d3.sum(rows, (r) => r.total), max = n * 310;
-  const fin = rows.filter((r) => r.fin_on).length, penalTot = d3.sum(rows, (r) => r.penal), conPenal = rows.filter((r) => r.penal > 0).length;
-  const top = rows[0];
-  pintarTarjetas(el, [
-    {k: 'money', t: 'Incentivo total del equipo', src: 'Mes', c: '#0E7C66', v: n ? tot : null, f: 'm2', u: 'US$', meta: `incluye potenciadores en US$${d3.sum(rows, (r) => r.pot_meta_cs) ? ' · + C$' + S.fmt(d3.sum(rows, (r) => r.pot_meta_cs), 'n0') : ''}`, bar: (v) => max ? Math.min(1, v / max) : 0},
-    {k: 'trend', t: 'Activan bono financiero', src: '20k o 80 %', c: 'var(--sc-c1)', v: n ? fin : null, f: 'n0', u: `de ${n}`, meta: 'venta ≥ US$20,000 o logro ≥ 80 %', bar: (v) => n ? v / n : 0},
-    {k: 'xcal', t: 'Penalización por incumplimiento', src: '− US$10 c/u', c: '#E24B4A', v: n ? penalTot : null, f: 'n0', u: 'US$', meta: `${S.fmt(conPenal, 'n0')} asesor(es) con indicadores operativos incumplidos`, bar: (v) => max ? Math.min(1, v / max) : 0},
-    {k: 'eval', t: 'Mayor incentivo', src: top ? top.asesor.split(' ').slice(0, 2).join(' ') : '—', c: '#EF9F27', v: top ? top.total : null, f: 'm2', u: 'US$', meta: top ? `${S.fmt(top.total / 310 * 100, 'p0')} % del bono máximo` : '', bar: (v) => v / 310}]);
-});
-
-const bonoCelda = (tr, it, fmt, unit) => {
-  const td = tr.appendChild(document.createElement('td'));
-  td.className = 'sc-bt-c';
-  const v = td.appendChild(document.createElement('span'));
-  v.className = 'sc-bt-v';
-  v.textContent = it.v == null ? '—' : S.fmt(it.v, fmt) + (unit || '');
-  const p = td.appendChild(document.createElement('span'));
-  p.className = 'sc-bt-p ' + (it.s == null ? 'sc-bt-na' : it.s >= 1 ? 'sc-bt-ok' : it.s > 0 ? 'sc-bt-mid' : 'sc-bt-no');
-  p.textContent = it.s == null ? 'N/A' : S.fmt(it.s * 100, 'p0') + '%';
-};
-const bonoMonto = (tr, val, maxv, on, cls, gateTxt) => {
-  const td = tr.appendChild(document.createElement('td'));
-  td.className = cls;
-  const b = td.appendChild(document.createElement('b'));
-  b.textContent = 'US$' + S.fmt(val, 'm2');
-  const bar = td.appendChild(document.createElement('div')); bar.className = 'sc-bt-bar';
-  bar.appendChild(document.createElement('i')).style.width = Math.min(100, val / maxv * 100) + '%';
-  const s = td.appendChild(document.createElement('span'));
-  s.className = 'sc-bt-gate ' + (on ? 'sc-bt-gon' : 'sc-bt-goff');
-  s.textContent = on ? '✓ Activo' : '✕ ' + gateTxt;
-};
-
-dash.draw('tabla-bono', (tbody) => {
-  const d = dash.data('bono');
-  tbody.replaceChildren();
-  if (d.status !== 'ok' || !d.data) return;
-  if (!d.data.length) { const td = tbody.appendChild(document.createElement('tr')).appendChild(document.createElement('td')); td.colSpan = 14; td.className = 'sc-ph'; td.textContent = 'Sin datos para calcular incentivos en este período'; return; }
-  d.data.forEach((r) => {
-    const tr = tbody.appendChild(document.createElement('tr'));
-    const a = tr.appendChild(document.createElement('td'));
-    a.appendChild(document.createElement('b')).textContent = r.asesor;
-    const rl = a.appendChild(document.createElement('span')); rl.className = 'sc-bt-rol'; rl.textContent = r.rol || '';
-    const vl = tr.appendChild(document.createElement('td')); vl.className = 'sc-bt-vl';
-    vl.appendChild(document.createElement('b')).textContent = 'US$' + S.fmt(r.venta, 'n0');
-    const lg = vl.appendChild(document.createElement('span')); lg.textContent = r.logro == null ? 'sin plan' : 'logro ' + S.fmt(r.logro, 'p1') + '%'; if (r.logro != null && r.logro < 80) lg.className = 'sc-bt-low';
-    bonoCelda(tr, r.fin[0], 'p1', '%');
-    bonoCelda(tr, r.fin[1], 'p1', '%');
-    bonoCelda(tr, r.fin[2], 'p0', '%');
-    bonoCelda(tr, r.fin[3], 'n0', '');
-    const maxFin = r.atc_parte === 'fin' ? 300 : 217;
-    const gateFinTxt = r.atc_parte === 'fin' ? 'Logro < 50 %' : 'Venta < 20k y logro < 80 %';
-    bonoMonto(tr, r.bono_fin, maxFin, r.fin_on, 'sc-bt-fsc', gateFinTxt);
-    if (r.escala_fin < 1) { const esc = tr.lastElementChild.appendChild(document.createElement('span')); esc.className = 'sc-bt-gate sc-bt-goff'; esc.textContent = '× 50 % (plan < 20k)'; }
-    const as = r.op[0];
-    bonoCelda(tr, {v: as.v, s: as.s}, 'p0', as.v == null ? '' : `% · ${S.fmt(as.t || 0, 'n0')} tard.`);
-    bonoCelda(tr, r.op[1], 'n1', '');
-    bonoCelda(tr, r.op[2], 'n1', ' min');
-    bonoCelda(tr, r.op[3], 'n0', '');
-    bonoMonto(tr, r.bono_op, 93, r.op_on, 'sc-bt-osc', 'Venta < 20k');
-    const pt = tr.appendChild(document.createElement('td')); pt.className = 'sc-bt-potc';
-    const chip = (txt, on) => { const s = pt.appendChild(document.createElement('span')); s.className = 'sc-bt-pchip ' + (on ? 'sc-bt-pon' : 'sc-bt-poff'); s.textContent = txt; };
-    chip(r.nivel ? `Meta 100 % · ${r.pot_meta_cs ? 'C$' + S.fmt(r.pot_meta_cs, 'n0') : 'no'}` : 'Meta 100 % · N/A', !!r.pot_meta_cs);
-    chip(`Venta ${r.pot_venta === 100 ? '+50k · US$100' : r.pot_venta === 50 ? '+40k · US$50' : '< 40k'}`, !!r.pot_venta);
-    const tt = tr.appendChild(document.createElement('td')); tt.className = 'sc-bt-ttc';
-    const tb = tt.appendChild(document.createElement('b')); tb.textContent = 'US$' + S.fmt(r.total, 'm2');
-    if (r.pot_meta_cs) { const cs = tt.appendChild(document.createElement('span')); cs.className = 'sc-bt-cs'; cs.textContent = '+ C$' + S.fmt(r.pot_meta_cs, 'n0'); }
-    if (r.penal) { const pen = tt.appendChild(document.createElement('span')); pen.className = 'sc-bt-cs'; pen.style.color = 'var(--color-bad)'; pen.textContent = `− US$${S.fmt(r.penal, 'n0')} (${r.fails} incump.)`; }
-    const ring = tt.appendChild(document.createElement('div')); ring.className = 'sc-bt-ring';
-    ring.title = 'Bono base sobre el máximo de US$310';
-    ring.style.setProperty('--p', Math.min(100, r.base / 310 * 100).toFixed(1));
-    ring.appendChild(document.createElement('span')).textContent = S.fmt(r.base / 310 * 100, 'p0') + '%';
-  });
-});
-
-dash.draw('tabla-bono-tot', (tfoot) => {
-  const d = dash.data('bono');
-  tfoot.replaceChildren();
-  if (d.status !== 'ok' || !d.data || !d.data.length) return;
-  const rows = d.data, tr = tfoot.appendChild(document.createElement('tr'));
-  const c0 = tr.appendChild(document.createElement('td')); c0.textContent = 'Total equipo';
-  const c1 = tr.appendChild(document.createElement('td')); c1.textContent = 'US$' + S.fmt(d3.sum(rows, (r) => r.venta), 'n0');
-  const cf = tr.appendChild(document.createElement('td')); cf.colSpan = 5; cf.className = 'sc-bt-fsc'; cf.textContent = 'Bono financiero · US$' + S.fmt(d3.sum(rows, (r) => r.bono_fin), 'm2');
-  const co = tr.appendChild(document.createElement('td')); co.colSpan = 5; co.className = 'sc-bt-osc'; co.textContent = 'Bono operativo · US$' + S.fmt(d3.sum(rows, (r) => r.bono_op), 'm2');
-  const cp = tr.appendChild(document.createElement('td')); cp.className = 'sc-bt-potc'; cp.textContent = 'US$' + S.fmt(d3.sum(rows, (r) => r.pot_venta), 'n0') + ' · C$' + S.fmt(d3.sum(rows, (r) => r.pot_meta_cs), 'n0');
-  const penalTot = d3.sum(rows, (r) => r.penal);
-  const ct = tr.appendChild(document.createElement('td')); ct.className = 'sc-bt-ttc'; ct.textContent = 'US$' + S.fmt(d3.sum(rows, (r) => r.total), 'm2') + (d3.sum(rows, (r) => r.pot_meta_cs) ? ' + C$' + S.fmt(d3.sum(rows, (r) => r.pot_meta_cs), 'n0') : '') + (penalTot ? ' (− US$' + S.fmt(penalTot, 'n0') + ' penal.)' : '');
-});
-
 dash.draw('u', (el) => { el.textContent = String(U[el.dataset.k]); });
 
 dash.draw('kpi', (el) => {
@@ -2177,7 +1967,7 @@ dash.draw('rx-kpis', (el) => {
     sub: [T.utilidad_neta == null ? 'utilidad neta pendiente (sin pasivo)' : `utilidad neta US$${S.fmt(T.utilidad_neta, 'n0')}`], bar: T.margen_bruto != null ? T.margen_bruto / 30 * 100 : 0});
   const mb = T.margen_bruto;
   card({t: 'Margen bruto', v: mb, f: 'p1', u: '%', col: mb == null ? '#56627A' : mb >= 18 ? '#2FB67C' : mb >= 15 ? '#D9A33A' : '#EB6263',
-    pill: mb == null ? null : [mb >= 18 ? 'En meta' : mb >= 15 ? 'Paga 50 %' : 'Bajo meta', tono(mb >= 18, mb >= 15)], sub: ['meta del bono ≥ 18 %'], bar: mb == null ? 0 : mb / 30 * 100});
+    pill: mb == null ? null : [mb >= 18 ? 'En meta' : mb >= 15 ? 'Cerca de meta' : 'Bajo meta', tono(mb >= 18, mb >= 15)], sub: ['meta ≥ 18 %'], bar: mb == null ? 0 : mb / 30 * 100});
   const lg = T.logro;
   card({t: 'Logro del plan al corte', v: lg, f: 'p1', u: '%', col: lg == null ? '#56627A' : lg >= U.logro_meta ? '#2FB67C' : lg >= U.logro_min ? '#D9A33A' : '#EB6263',
     pill: lg == null ? null : [lg >= U.logro_meta ? 'En meta' : lg >= U.logro_min ? 'Cerca' : 'Alerta', tono(lg >= U.logro_meta, lg >= U.logro_min)],
@@ -2349,20 +2139,6 @@ dash.draw('rx-rank', (el) => {
     li.onpointerleave = t.hide;
   });
   if (rows.length > 6) el.appendChild(el$('div', 'cc-kpi-s', `y ${rows.length - 6} más en la pestaña Asistencia`)).style.marginTop = '8px';
-});
-
-dash.draw('rx-bono', (el) => {
-  const d = dash.data('bono');
-  const rows = d.status === 'ok' && d.data ? d.data : [];
-  if (!rows.length) return S.ph(el, d.status);
-  el.replaceChildren();
-  const tot = d3.sum(rows, (r) => r.total), cs = d3.sum(rows, (r) => r.pot_meta_cs), fin = rows.filter((r) => r.fin_on).length;
-  const l = el.appendChild(el$('div', 'cc-mlist'));
-  const fila = (k, v, big) => { const r = l.appendChild(el$('div', big ? 'big' : '')); r.appendChild(el$('span', null, k)); r.appendChild(el$('b', null, v)); };
-  fila('Incentivo total del equipo', 'US$' + S.fmt(tot, 'm2') + (cs ? ' + C$' + S.fmt(cs, 'n0') : ''), true);
-  fila('Activan bono financiero', `${fin} de ${rows.length}`);
-  fila('Penalizaciones', 'US$' + S.fmt(d3.sum(rows, (r) => r.penal), 'n0'));
-  fila('Mayor incentivo', rows[0] ? `${rows[0].asesor} · US$${S.fmt(rows[0].total, 'm2')}` : '—');
 });
 
 window.__SC_RENDER();

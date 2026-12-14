@@ -133,10 +133,25 @@ for n in ['ventas', 'winback']:
 # ---- Control y Seguimiento Operativo: HTML original de Claude (datos congelados dentro de la página)
 # Para traer una versión nueva: reemplazar src/originales/control.html por el HTML del artifact
 # https://claude.ai/artifact/H2josDh29oAf2F7vXioGQw y volver a correr este script.
-# Mientras OCULTAR_COMISIONES sea True, la pestaña «Comisiones e incentivos» no se muestra en la web
-# (el contenido sigue en la fuente; para volver a mostrarla basta con poner False y armar de nuevo).
+# Mientras OCULTAR_COMISIONES sea True, la web publica la página SIN «Comisiones e incentivos»: se quitan del HTML
+# la pestaña, su icono, la tarjeta del Resumen, el modelo de bonificación y todo el código que calcula y dibuja los
+# incentivos, así que ni se ven ni se pueden leer en el código fuente público. La fuente completa queda en
+# src/originales/control.html; para volver a publicarla basta con poner False y armar de nuevo.
 OCULTAR_COMISIONES = True
 D3_CDN = '<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>'
+
+
+class SinOcultar(Exception):
+    pass
+
+
+def quitar(h, patron, nombre, n=1):
+    h2, k = re.subn(patron, '', h, flags=re.S)
+    if k != n:
+        raise SinOcultar(f'se esperaba quitar {n} bloque(s) «{nombre}» y se encontraron {k}')
+    return h2
+
+
 h = leer('src/originales/control.html')
 # d3 viene incrustado en el artifact; en la web se usa la misma versión (7.9.0) desde el CDN, como en Plan de Ventas,
 # para que la página no contenga llamadas de red propias (verificar.py).
@@ -144,18 +159,42 @@ h2 = re.sub(r'<script>/\* d3 v7\.9\.0 .*?</script>', lambda m: D3_CDN, h, count=
 if h2 == h:
     print('AVISO: control: no se encontró d3 incrustado')
 h = h2.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
-if OCULTAR_COMISIONES:
+
+
+def armar_control(h):
+    if not OCULTAR_COMISIONES:
+        return h
+    h = quitar(h, r"<button class='cc-sb' data-tab='bono'[^\n]*?</button>\n", 'icono lateral')
+    h = quitar(h, r"<button role='tab' data-tab='bono'>[^<]*</button>\n", 'pestaña')
+    h = quitar(h, r"<div class='cc-card'><div class='cc-card-t'>Incentivos del mes</div><div data-draw='rx-bono'>—</div></div>\n", 'tarjeta del Resumen')
+    h = quitar(h, r"<section class='cc-panel sc-sec' id='tab-bono'.*?</section>\n", 'panel de comisiones')
+    h = quitar(h, r"dash\.calc\('bono', \{.*?\n\}\);\n\n(?=dash\.calc\('crm_fases')", 'cálculo de incentivos')
+    h = quitar(h, r"dash\.draw\('bono-cards'.*?\n\}\);\n\n(?=dash\.draw\('u',)", 'tablas de incentivos')
+    h = quitar(h, r"dash\.draw\('rx-bono'.*?\n\}\);\n\n(?=window\.__SC_RENDER\(\);)", 'resumen de incentivos')
     for a, b in [
-        ("data-panel='bono'", "data-panel='bono-oculto'"),  # #bono ya no abre la pestaña: vuelve al Resumen
         ('Asistencia, puntualidad e incentivos</span>', 'Asistencia y puntualidad</span>'),
-        ('</head>', "<style>/* Comisiones e incentivos: oculto en la web por ahora */\n"
-                    "[data-tab='bono'],[data-goto='bono'],#tab-bono,.cc-card:has(>[data-draw='rx-bono']){display:none!important}\n</style>\n</head>"),
+        ("'Paga 50 %'", "'Cerca de meta'"),
+        ("'meta del bono ≥ 18 %'", "'meta ≥ 18 %'"),
+        ('asistencia y puntualidad, y comisiones.', 'y asistencia y puntualidad.'),
+        ('/* Tabla de incentivo por asesor: completa en pantalla, sin scroll horizontal */\n', ''),
     ]:
         if a in h:
             h = h.replace(a, b, 1)
         else:
             print('AVISO: control: no se encontró el texto a ajustar:', a[:60])
-escribir('tableros/control.html', h)
+    resto = re.findall(r"(?i)[^\n]{0,40}(?:'bono'|dash\.data\('bono|incentivo|bonificaci|potenciador|penalizaci)[^\n]{0,40}", h)
+    if resto:
+        raise SinOcultar('quedan restos de comisiones: ' + ' | '.join(resto[:5]))
+    return h
+
+
+# Si la fuente cambió y no se puede quitar Comisiones con seguridad, NO se reescribe tableros/control.html:
+# queda publicada la versión anterior (ya sin comisiones) y el resto de la actualización sigue normal.
+try:
+    escribir('tableros/control.html', armar_control(h))
+except SinOcultar as e:
+    print('AVISO: control: no se actualizó tableros/control.html para no exponer Comisiones (' + str(e) + '). '
+          'Revisa OCULTAR_COMISIONES en snap/armar.py.')
 
 import subprocess, sys
 subprocess.run([sys.executable, os.path.join(RAIZ, 'snap', 'enlaces.py')], check=False)
