@@ -6,6 +6,7 @@ Arma las páginas de tableros/ a partir de src/ (copia fiel de los tableros de C
   tableros/cashback.html  Dashboard Cashback / Trade-in (src/cashback/*)
   tableros/ventas.html    Dashboard de Ventas (src/originales/ventas.html, tal cual)
   tableros/winback.html   Win-Back · Recontacto (src/originales/winback.html, tal cual)
+  tableros/control.html   Control y Seguimiento Operativo (src/originales/control.html, foto congelada)
 
 Los dos últimos son el HTML original del artifact de Claude; solo se les agrega
 <script src="conexion.js">, que les entrega los datos de /datos en lugar de Zoho en vivo.
@@ -129,6 +130,33 @@ for n in ['ventas', 'winback']:
             print(f'AVISO: {n}: no se encontró el texto a ajustar: {a[:60]}')
     escribir(f'tableros/{n}.html', h)
 
+# ---- Control y Seguimiento Operativo: HTML original de Claude (datos congelados dentro de la página)
+# Para traer una versión nueva: reemplazar src/originales/control.html por el HTML del artifact
+# https://claude.ai/artifact/H2josDh29oAf2F7vXioGQw y volver a correr este script.
+# Mientras OCULTAR_COMISIONES sea True, la pestaña «Comisiones e incentivos» no se muestra en la web
+# (el contenido sigue en la fuente; para volver a mostrarla basta con poner False y armar de nuevo).
+OCULTAR_COMISIONES = True
+D3_CDN = '<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>'
+h = leer('src/originales/control.html')
+# d3 viene incrustado en el artifact; en la web se usa la misma versión (7.9.0) desde el CDN, como en Plan de Ventas,
+# para que la página no contenga llamadas de red propias (verificar.py).
+h2 = re.sub(r'<script>/\* d3 v7\.9\.0 .*?</script>', lambda m: D3_CDN, h, count=1, flags=re.S)
+if h2 == h:
+    print('AVISO: control: no se encontró d3 incrustado')
+h = h2.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
+if OCULTAR_COMISIONES:
+    for a, b in [
+        ("data-panel='bono'", "data-panel='bono-oculto'"),  # #bono ya no abre la pestaña: vuelve al Resumen
+        ('Asistencia, puntualidad e incentivos</span>', 'Asistencia y puntualidad</span>'),
+        ('</head>', "<style>/* Comisiones e incentivos: oculto en la web por ahora */\n"
+                    "[data-tab='bono'],[data-goto='bono'],#tab-bono,.cc-card:has(>[data-draw='rx-bono']){display:none!important}\n</style>\n</head>"),
+    ]:
+        if a in h:
+            h = h.replace(a, b, 1)
+        else:
+            print('AVISO: control: no se encontró el texto a ajustar:', a[:60])
+escribir('tableros/control.html', h)
+
 import subprocess, sys
 subprocess.run([sys.executable, os.path.join(RAIZ, 'snap', 'enlaces.py')], check=False)
-print('Tableros armados: plan, cashback, ventas, winback')
+print('Tableros armados: plan, cashback, ventas, winback, control')

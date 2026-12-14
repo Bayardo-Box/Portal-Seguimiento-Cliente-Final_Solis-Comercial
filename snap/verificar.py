@@ -30,7 +30,7 @@ if '--vivo' in sys.argv:
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     with sync_playwright() as pw:
         b = pw.chromium.launch()
-        for pg in ['index.html', 'tableros/plan.html', 'tableros/ventas.html', 'tableros/winback.html', 'tableros/cashback.html']:
+        for pg in ['index.html', 'tableros/plan.html', 'tableros/ventas.html', 'tableros/winback.html', 'tableros/cashback.html', 'tableros/control.html']:
             c = b.new_page(); vistas = []
             c.on('request', lambda r: vistas.append(r.url))
             try: c.goto(f'http://127.0.0.1:{P}/{pg}', wait_until='networkidle', timeout=45000)
