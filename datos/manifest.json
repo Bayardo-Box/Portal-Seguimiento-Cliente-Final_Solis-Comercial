@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-15T07:48:29-06:00",
+ "generado": "2026-12-15T08:48:18-06:00",
  "tableros": {
   "plan": {
    "nombre": "Plan de Ventas",
@@ -38,11 +38,11 @@
     },
     {
      "f": "facturas_2026-12.json.gz",
-     "bytes": 22259,
-     "sha": "13e22c4ee268"
+     "bytes": 22261,
+     "sha": "65a80705dbe9"
     }
    ],
-   "corte": "2026-12-15T07:48:29-06:00"
+   "corte": "2026-12-15T08:48:18-06:00"
   },
   "ventas": {
    "nombre": "Dashboard de Ventas",
@@ -80,8 +80,8 @@
     },
     {
      "f": "facturas_2026-12.json.gz",
-     "bytes": 22259,
-     "sha": "13e22c4ee268"
+     "bytes": 22261,
+     "sha": "65a80705dbe9"
     },
     {
      "f": "lineas.json",
@@ -89,7 +89,7 @@
      "sha": "16db01747c13"
     }
    ],
-   "corte": "2026-12-15T07:48:29-06:00"
+   "corte": "2026-12-15T08:48:18-06:00"
   },
   "winback": {
    "nombre": "Recontacto de Clientes",
@@ -98,12 +98,12 @@
     {
      "f": "wb_fac.json.gz",
      "bytes": 521922,
-     "sha": "6d7114034d13"
+     "sha": "dd7b483674a6"
     },
     {
      "f": "wb_pot.json.gz",
-     "bytes": 347316,
-     "sha": "b256039407cc"
+     "bytes": 347323,
+     "sha": "d27614f80f55"
     },
     {
      "f": "wb_may.json.gz",
@@ -113,20 +113,20 @@
     {
      "f": "wb_task.json.gz",
      "bytes": 184824,
-     "sha": "cb74d1ee3a73"
+     "sha": "73f4038eed47"
     },
     {
      "f": "wb_call.json.gz",
      "bytes": 5844,
-     "sha": "d7b435555373"
+     "sha": "17b8d2af6f62"
     },
     {
      "f": "wb_deal.json.gz",
-     "bytes": 217547,
-     "sha": "4b701b9b5c30"
+     "bytes": 217537,
+     "sha": "0fbcad6087ee"
     }
    ],
-   "corte": "2026-12-15T07:48:29-06:00"
+   "corte": "2026-12-15T08:48:18-06:00"
   },
   "cashback": {
    "nombre": "Cashback",
@@ -164,16 +164,16 @@
     },
     {
      "f": "facturas_2026-12.json.gz",
-     "bytes": 22259,
-     "sha": "13e22c4ee268"
+     "bytes": 22261,
+     "sha": "65a80705dbe9"
     },
     {
      "f": "cashback.json.gz",
      "bytes": 49968,
-     "sha": "ed03d104ad45"
+     "sha": "dcbb88b924d2"
     }
    ],
-   "corte": "2026-12-15T07:48:29-06:00"
+   "corte": "2026-12-15T08:48:18-06:00"
   }
  }
 }
