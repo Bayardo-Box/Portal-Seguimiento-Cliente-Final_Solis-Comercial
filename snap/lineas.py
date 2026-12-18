@@ -9,8 +9,9 @@ que se llena poco a poco: cada actualización lee solo las facturas que faltan.
   python3 snap/lineas.py agregar ARCHIVO... -> guarda el detalle. ARCHIVO puede ser:
        · la respuesta de get_invoice guardada en archivo por Claude, o
        · un .jsonl escrito a mano, una factura por línea:
-         {"id": "5776851000071234567", "l": [["<account_name>", "<marca>", <item_total>], ...]}
-         (account_name y marca tal como vienen en cada línea; marca = campo cf_marca, o "" si no tiene)
+         {"id": "5776851000071234567", "l": [["<account_name>", "<marca>", <item_total>], ...], "c": <costo>}
+         (account_name y marca tal como vienen en cada línea; marca = campo cf_marca, o "" si no tiene;
+          c = suma de quantity × purchase_rate de TODAS las líneas, también las de precio 0)
   python3 snap/lineas.py revisar            -> cuántas facturas tienen detalle y cuántas faltan
 """
 import datetime, gzip, json, os, re, sys
@@ -18,6 +19,7 @@ import datetime, gzip, json, os, re, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, 'datos')
 ARCH = os.path.join(DATOS, 'lineas.json')
+COSTOS = os.path.join(DATOS, 'costos.json')  # costo de cada factura (Σ cantidad × costo de compra) para el CMV de Control Operativo
 EXCLUDE = re.compile(r'mayorista|luis|artola|bryan|carballo', re.I)  # igual que el Dashboard de Ventas
 
 
@@ -32,9 +34,16 @@ def cargar():
     return {}
 
 
-def guardar(d):
-    with open(ARCH, 'w', encoding='utf-8') as f:
+def guardar(d, arch=ARCH):
+    with open(arch, 'w', encoding='utf-8') as f:
         json.dump(d, f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+
+
+def cargar_costos():
+    if os.path.exists(COSTOS):
+        with open(COSTOS, encoding='utf-8') as f:
+            return json.load(f)
+    return {}
 
 
 def facturas(mes):
@@ -70,29 +79,32 @@ def necesarias():
 
 
 def pendientes(maximo=None):
-    d = cargar()
+    d = cargar(); c = cargar_costos(); mes = hoy().strftime('%Y-%m')
     nec, fm = necesarias()
-    # primero lo más reciente del año actual, luego el comparativo
-    falt = [x for x in sorted(nec, key=lambda r: (-r[0], r[1]), reverse=False) if x[2] not in d]
+    # primero lo más reciente del año actual, luego el comparativo.
+    # Las facturas del mes en curso también se piden si les falta el costo (CMV de Control Operativo).
+    falt = [x for x in sorted(nec, key=lambda r: (-r[0], r[1]), reverse=False)
+            if x[2] not in d or (x[1][:7] == mes and x[2] not in c)]
     falt.sort(key=lambda r: (r[0] != hoy().year, r[1]), reverse=False)
     if fm:
         print('AVISO: faltan las facturas de', ', '.join(fm))
     sel = falt[:maximo] if maximo else falt
-    print(f'# {len(falt)} facturas sin detalle; se listan {len(sel)}')
+    print(f'# {len(falt)} facturas sin detalle (o sin costo, mes en curso); se listan {len(sel)}')
     for _, _, i in sel:
         print(i)
 
 
 def de_respuesta(obj):
-    """Extrae [[account_name, marca, total], ...] de una respuesta de get_invoice."""
+    """Extrae [[account_name, marca, total], ...] y el costo (Σ cantidad × purchase_rate) de una respuesta de get_invoice."""
     if isinstance(obj, list) and obj and isinstance(obj[0], dict) and 'text' in obj[0]:
         obj = json.loads(''.join(x.get('text', '') for x in obj))
     d = obj.get('data', obj) if isinstance(obj, dict) else {}
     inv = d.get('invoice') or {}
     if not inv.get('invoice_id'):
-        return None, None
-    ls = []
+        return None, None, None
+    ls = []; costo = 0.0
     for li in inv.get('line_items') or []:
+        costo += float(li.get('quantity') or 0) * float(li.get('purchase_rate') or 0)
         amt = float(li.get('item_total') or 0)
         if not amt:
             continue
@@ -102,18 +114,18 @@ def de_respuesta(obj):
                 marca = f.get('value_formatted') or f.get('value') or ''
                 break
         ls.append([li.get('account_name') or '', marca, round(amt, 2)])
-    return inv['invoice_id'], ls
+    return inv['invoice_id'], ls, round(costo, 2)
 
 
 def agregar(archivos):
-    d = cargar(); n = 0
+    d = cargar(); c = cargar_costos(); n = 0
     for a in archivos:
         txt = open(a, encoding='utf-8').read().strip()
         try:
             obj = json.loads(txt)
-            i, ls = de_respuesta(obj)
+            i, ls, costo = de_respuesta(obj)
             if i:
-                d[i] = ls; n += 1; continue
+                d[i] = ls; c[i] = costo; n += 1; continue
         except json.JSONDecodeError:
             pass
         for linea in txt.splitlines():
@@ -123,7 +135,9 @@ def agregar(archivos):
             r = json.loads(linea)
             ls = [[str(x[0] or ''), str(x[1] or ''), round(float(x[2]), 2)] for x in r['l'] if float(x[2] or 0)]
             d[str(r['id'])] = ls; n += 1
-    guardar(d)
+            if r.get('c') is not None:
+                c[str(r['id'])] = round(float(r['c']), 2)
+    guardar(d); guardar(c, COSTOS)
     print(f'OK {n} facturas agregadas · {len(d)} con detalle en total')
 
 

@@ -49,8 +49,9 @@ Hazlo después del paso 1 (necesita las facturas del mes y del mismo mes del añ
    - Si llegó en pantalla, agrega UNA línea a `/tmp/snap/lineas.jsonl` con el id y, por cada línea de la factura
      con `item_total` distinto de 0, `[account_name, marca, item_total]` (marca = valor del campo personalizado
      `cf_marca` de esa línea, o "" si no tiene). Ejemplo:
-     `{"id": "5776851000064538141", "l": [["Ingresos por ventas de celulares", "SAMSUNG", 189.0]]}`
-     Copia account_name y marca exactamente como vienen.
+     `{"id": "5776851000064538141", "l": [["Ingresos por ventas de celulares", "SAMSUNG", 189.0]], "c": 152.5}`
+     Copia account_name y marca exactamente como vienen. `c` = costo de la factura: suma de `quantity × purchase_rate`
+     de TODAS sus líneas (también las de precio 0); lo usa el CMV de Control Operativo (`datos/costos.json`).
 3. `python3 snap/lineas.py agregar /tmp/snap/lineas.jsonl <archivos guardados…>` y `python3 snap/lineas.py revisar`.
 Si quedan pendientes, se completan en las siguientes corridas.
 

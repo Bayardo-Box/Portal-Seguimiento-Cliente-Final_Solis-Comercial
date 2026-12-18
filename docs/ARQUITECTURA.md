@@ -52,3 +52,7 @@ Si quieres menos corridas, cambia también la hora de la tarea programada.
   incentivos, así que tampoco se pueden ver en el código fuente. La fuente completa queda en `src/originales/`.
   Si una fuente nueva no permite quitarla con seguridad, `armar.py` deja la página anterior y avisa;
   `verificar.py` falla si la pestaña llegara a aparecer.
+  Desde el 18/12/2026 una tarea diaria (9:00) trae la versión actual del artifact y renueva el mes en curso con
+  Zoho Books y Zoho CRM (ventas, plan al corte, CMV, por cobrar, anuladas, clientes, venta diaria y oportunidades):
+  `snap/control.py renovar` → `src/control/renovado.json`, que `armar.py` aplica en cada armado (salvo que el artifact
+  traiga un corte más nuevo). SalesIQ, People, Survey y Creator conservan la foto del artifact. Ver `snap/CONTROL.md`.
