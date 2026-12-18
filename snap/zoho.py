@@ -21,7 +21,7 @@ import gzip, json, os, sys, datetime
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, 'datos')
-CAMPOS_FACT = ['invoice_id', 'invoice_number', 'date', 'created_time', 'salesperson_id', 'salesperson_name', 'location_name', 'status', 'total']
+CAMPOS_FACT = ['invoice_id', 'invoice_number', 'date', 'created_time', 'salesperson_id', 'salesperson_name', 'location_name', 'status', 'total', 'customer_id', 'balance']
 os.makedirs(DATOS, exist_ok=True)
 
 
