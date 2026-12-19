@@ -159,6 +159,12 @@ h2 = re.sub(r'<script>/\* d3 v7\.9\.0 .*?</script>', lambda m: D3_CDN, h, count=
 if h2 == h:
     print('AVISO: control: no se encontró d3 incrustado')
 h = h2.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
+# Renovación diaria del mes en curso con Zoho Books y CRM (snap/control.py renovar → src/control/renovado.json).
+import importlib.util as _iu, sys as _sys
+_sys.dont_write_bytecode = True
+_sp = _iu.spec_from_file_location('control_snap', os.path.join(RAIZ, 'snap', 'control.py'))
+_cm = _iu.module_from_spec(_sp); _sp.loader.exec_module(_cm)
+h = _cm.aplicar(h)
 
 
 def armar_control(h):
