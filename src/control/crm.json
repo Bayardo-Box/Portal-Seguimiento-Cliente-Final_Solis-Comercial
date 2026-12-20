@@ -1,0 +1,138 @@
+{
+ "mes": "2026-12",
+ "consultado": "2026-12-20 09:01",
+ "respuesta": {
+  "data": [
+   {
+    "COUNT(id)": 1,
+    "SUM(Amount)": 447,
+    "Owner": {
+     "name": "Huembes",
+     "id": "6600642000000779003"
+    },
+    "Stage": "Asesoramiento"
+   },
+   {
+    "COUNT(id)": 32,
+    "SUM(Amount)": 28598,
+    "Owner": {
+     "name": "Huembes",
+     "id": "6600642000000779003"
+    },
+    "Stage": "Ganado"
+   },
+   {
+    "COUNT(id)": 47,
+    "SUM(Amount)": 27758.47,
+    "Owner": {
+     "name": "Zelaya",
+     "id": "6600642000000779005"
+    },
+    "Stage": "Ganado"
+   },
+   {
+    "COUNT(id)": 1,
+    "SUM(Amount)": 1499,
+    "Owner": {
+     "name": null,
+     "id": "6600642000000779007"
+    },
+    "Stage": "Ganado"
+   },
+   {
+    "COUNT(id)": 5,
+    "SUM(Amount)": 3558,
+    "Owner": {
+     "name": "Herrera",
+     "id": "6600642000000779009"
+    },
+    "Stage": "Asesoramiento"
+   },
+   {
+    "COUNT(id)": 16,
+    "SUM(Amount)": 9695.46,
+    "Owner": {
+     "name": "Herrera",
+     "id": "6600642000000779009"
+    },
+    "Stage": "Ganado"
+   },
+   {
+    "COUNT(id)": 1,
+    "SUM(Amount)": 1435,
+    "Owner": {
+     "name": "Martínez",
+     "id": "6600642000000779013"
+    },
+    "Stage": "Asesoramiento"
+   },
+   {
+    "COUNT(id)": 14,
+    "SUM(Amount)": 8584,
+    "Owner": {
+     "name": "Martínez",
+     "id": "6600642000000779013"
+    },
+    "Stage": "Ganado"
+   },
+   {
+    "COUNT(id)": 6,
+    "SUM(Amount)": 5504,
+    "Owner": {
+     "name": "Villanueva Aburto",
+     "id": "6600642000022360001"
+    },
+    "Stage": "Asesoramiento"
+   },
+   {
+    "COUNT(id)": 24,
+    "SUM(Amount)": 23479.75,
+    "Owner": {
+     "name": "Villanueva Aburto",
+     "id": "6600642000022360001"
+    },
+    "Stage": "Ganado"
+   },
+   {
+    "COUNT(id)": 11,
+    "SUM(Amount)": 9588.220000000001,
+    "Owner": {
+     "name": "Hernández",
+     "id": "6600642000033109001"
+    },
+    "Stage": "Asesoramiento"
+   },
+   {
+    "COUNT(id)": 18,
+    "SUM(Amount)": 14606.19,
+    "Owner": {
+     "name": "Hernández",
+     "id": "6600642000033109001"
+    },
+    "Stage": "Ganado"
+   },
+   {
+    "COUNT(id)": 17,
+    "SUM(Amount)": 8387.42,
+    "Owner": {
+     "name": "Pravia",
+     "id": "6600642000037636001"
+    },
+    "Stage": "Asesoramiento"
+   },
+   {
+    "COUNT(id)": 5,
+    "SUM(Amount)": 688,
+    "Owner": {
+     "name": "Pravia",
+     "id": "6600642000037636001"
+    },
+    "Stage": "Ganado"
+   }
+  ],
+  "info": {
+   "count": 14,
+   "more_records": false
+  }
+ }
+}
