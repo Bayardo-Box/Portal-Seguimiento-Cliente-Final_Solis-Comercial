@@ -18,6 +18,7 @@ se queda como venga en el artifact, con su propia fecha de foto.
      select Owner, Stage, COUNT(id), SUM(Amount) from Deals
      where Created_Time between 'MES-01T00:00:00-06:00' and 'MES-ULTT23:59:59-06:00' group by Owner, Stage
   python3 snap/control.py renovar             -> calcula src/control/renovado.json (sale con 1 si falta algo)
+  python3 snap/control.py renovar --parcial   -> igual, pero acepta facturas sin costo y marca «CMV parcial»
   python3 snap/control.py aplicar HTML        -> (lo usa snap/armar.py) devuelve el HTML con la renovación
 
 La renovación usa datos/facturas_AAAA-MM.json.gz (corte de datos/meta.json), datos/costos.json
@@ -134,7 +135,7 @@ def crm(archivo):
     print(f'OK {os.path.relpath(CRM, RAIZ)}: {len(obj["data"])} filas')
 
 
-def renovar():
+def renovar(parcial=False):
     fecha, hora = corte(); mes = fecha[:7]; dia = int(fecha[8:])
     h = open(ORIGINAL, encoding='utf-8').read()
     D = leer_artifact(h)
@@ -148,7 +149,7 @@ def renovar():
     if inv and any('balance' not in i or 'customer_id' not in i for i in inv):
         errores.append(f'datos/facturas_{mes}.json.gz no trae customer_id y balance (vuelve a importar el mes con snap/zoho.py facturas)')
     sin_costo = faltan(False) if inv else []
-    if sin_costo: errores.append(f'{len(sin_costo)} facturas del mes sin costo (python3 snap/control.py faltan)')
+    if sin_costo and not parcial: errores.append(f'{len(sin_costo)} facturas del mes sin costo (python3 snap/control.py faltan)')
     cr = leer_json(CRM)
     hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=6)).strftime('%Y-%m-%d')
     if not cr or cr.get('mes') != mes or cr.get('consultado', '')[:10] != hoy:
@@ -185,9 +186,15 @@ def renovar():
         print('AVISO: vendedores sin fila en el artifact (no se cuentan):', sin_fila)
 
     hab, hab_hoy = dias_habiles(mes), dias_habiles(mes, dia)
-    ventas = []
+    ventas = []; sin_cmv = 0
     for r in filas:
         x = acc[r['asesor']]; r = dict(r)
+        if sin_costo:  # parcial: si el CMV ya publicado en el artifact cubre más que los costos bajados, se conserva
+            con = sum(1 for i in incluidas(inv, fecha) if i['status'] != 'void' and i['invoice_id'] in costos
+                      and asesor(i.get('salesperson_name')) == r['asesor'])
+            if float(r.get('cmv') or 0) > x['cmv']:
+                x['cmv'] = float(r['cmv']); con = int(r.get('transacciones') or 0)
+            sin_cmv += max(0, x['n'] - con)
         pm = r.get('plan_mes') or ''
         r.update(venta_acum=num(x['v']), venta_ant_acum=num(x['ant']), cmv=num(x['cmv']), transacciones=str(x['n']),
                  por_cobrar=num(x['cob']), anuladas_cant=str(x['an']), anuladas_monto=num(x['anm']), clientes=str(len(x['cli'])),
@@ -208,12 +215,16 @@ def renovar():
             f'del 1 al {dia}/{mes[5:7]} leídas de Zoho Books y Zoho CRM el {fd} a las {hora} (solo lectura); se comparan contra '
             f'el 1-{min(dia, ult_ant)} de {meses[int(ant[5:7]) - 1]}. Chats (SalesIQ), asistencia (People), encuestas (Survey) y '
             f'publicaciones (Creator) conservan la fecha de su última foto.')
+    if sin_costo:
+        n_tot = sum(x['n'] for x in acc.values())
+        nota = (f'CMV PARCIAL: el CMV suma los costos de {n_tot - sin_cmv} de {n_tot} facturas; faltan {sin_cmv}, así que la utilidad '
+                f'bruta y el margen salen más altos de lo real. ') + nota
     nota_art = ''
     m = re.search(r'"%s":\s*\{[^\n]*\n\s*nota:\s*"((?:[^"\\]|\\.)*)"' % re.escape(mes), h)
     if m and 'Plan de' in m.group(1):
         nota_art = ' ' + m.group(1)[m.group(1).index('Plan de'):]
     out = {'mes': mes, 'fecha': fecha, 'hora': hora, 'ventas': ventas, 'diario': diario,
-           'crm': cr['respuesta'], 'meta': {'corte_ventas': fd, 'consulta_crm': fd, 'nota': nota + nota_art}}
+           'crm': cr['respuesta'], 'meta': {'corte_ventas': fd + (' · CMV parcial' if sin_costo else ''), 'consulta_crm': fd, 'nota': nota + nota_art}}
     guardar_json(RENOVADO, out)
     tot = sum(float(r['venta_acum']) for r in ventas)
     print(f'OK {os.path.relpath(RENOVADO, RAIZ)}: {mes} al {fd} {hora} · venta acumulada {tot:,.2f} · {len(ventas)} asesores')
@@ -249,6 +260,6 @@ if __name__ == '__main__':
     if not a: print(__doc__); sys.exit(1)
     if a[0] == 'faltan': faltan()
     elif a[0] == 'crm': crm(a[1])
-    elif a[0] == 'renovar': renovar()
+    elif a[0] == 'renovar': renovar('--parcial' in a[1:])
     elif a[0] == 'aplicar': sys.stdout.write(aplicar(open(a[1], encoding='utf-8').read()))
     else: print(__doc__); sys.exit(1)
