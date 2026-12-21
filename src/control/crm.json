@@ -1,6 +1,6 @@
 {
  "mes": "2026-12",
- "consultado": "2026-12-20 09:01",
+ "consultado": "2026-12-21 08:59",
  "respuesta": {
   "data": [
    {
@@ -103,8 +103,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 18,
-    "SUM(Amount)": 14606.19,
+    "COUNT(id)": 21,
+    "SUM(Amount)": 18735.190000000002,
     "Owner": {
      "name": "Hernández",
      "id": "6600642000033109001"
