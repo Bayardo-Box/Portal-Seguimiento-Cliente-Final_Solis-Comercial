@@ -1,6 +1,6 @@
 {
  "mes": "2026-12",
- "consultado": "2026-12-22 08:58",
+ "consultado": "2026-12-23 08:58",
  "respuesta": {
   "data": [
    {
@@ -22,8 +22,8 @@
     "Stage": "Ganado"
    },
    {
-    "COUNT(id)": 50,
-    "SUM(Amount)": 28780.47,
+    "COUNT(id)": 58,
+    "SUM(Amount)": 35752.47,
     "Owner": {
      "name": "Zelaya",
      "id": "6600642000000779005"
@@ -49,8 +49,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 17,
-    "SUM(Amount)": 9884.46,
+    "COUNT(id)": 18,
+    "SUM(Amount)": 10204.46,
     "Owner": {
      "name": "Herrera",
      "id": "6600642000000779009"
@@ -67,8 +67,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 14,
-    "SUM(Amount)": 8584,
+    "COUNT(id)": 16,
+    "SUM(Amount)": 10043,
     "Owner": {
      "name": "Martínez",
      "id": "6600642000000779013"
@@ -94,8 +94,8 @@
     "Stage": "Ganado"
    },
    {
-    "COUNT(id)": 12,
-    "SUM(Amount)": 10684.62,
+    "COUNT(id)": 13,
+    "SUM(Amount)": 10943.619999999999,
     "Owner": {
      "name": "Hernández",
      "id": "6600642000033109001"
@@ -103,8 +103,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 23,
-    "SUM(Amount)": 20231.43,
+    "COUNT(id)": 24,
+    "SUM(Amount)": 20720.43,
     "Owner": {
      "name": "Hernández",
      "id": "6600642000033109001"
@@ -112,8 +112,8 @@
     "Stage": "Ganado"
    },
    {
-    "COUNT(id)": 18,
-    "SUM(Amount)": 9396.42,
+    "COUNT(id)": 20,
+    "SUM(Amount)": 10545.42,
     "Owner": {
      "name": "Pravia",
      "id": "6600642000037636001"
