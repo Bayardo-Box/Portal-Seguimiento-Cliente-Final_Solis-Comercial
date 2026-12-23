@@ -1,6 +1,6 @@
 {
  "mes": "2026-12",
- "consultado": "2026-12-23 08:58",
+ "consultado": "2026-12-23 10:08",
  "respuesta": {
   "data": [
    {
@@ -22,8 +22,8 @@
     "Stage": "Ganado"
    },
    {
-    "COUNT(id)": 58,
-    "SUM(Amount)": 35752.47,
+    "COUNT(id)": 59,
+    "SUM(Amount)": 36092.47,
     "Owner": {
      "name": "Zelaya",
      "id": "6600642000000779005"

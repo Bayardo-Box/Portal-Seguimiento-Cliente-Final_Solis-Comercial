@@ -1,22 +1,22 @@
 {
  "mes": "2026-12",
  "fecha": "2026-12-23",
- "hora": "08:49",
+ "hora": "09:49",
  "ventas": [
   {
    "periodo": "2026-12",
    "asesor": "Ana Molina",
    "grupo": "Los Robles · Senior",
-   "venta_acum": "39437.83",
+   "venta_acum": "39806.83",
    "plan_acum": "64230.77",
    "plan_mes": "83500",
    "venta_ant_acum": "30978.35",
-   "cmv": "30889",
-   "transacciones": "64",
-   "por_cobrar": "17002",
+   "cmv": "31084.5",
+   "transacciones": "65",
+   "por_cobrar": "17061",
    "anuladas_cant": "1",
    "anuladas_monto": "389",
-   "clientes": "39"
+   "clientes": "40"
   },
   {
    "periodo": "2026-12",
@@ -82,13 +82,13 @@
    "periodo": "2026-12",
    "asesor": "David Betancourt",
    "grupo": "Los Robles · Junior",
-   "venta_acum": "24854",
+   "venta_acum": "25033",
    "plan_acum": "56384.62",
    "plan_mes": "73300",
    "venta_ant_acum": "21131.65",
-   "cmv": "17868.68",
-   "transacciones": "29",
-   "por_cobrar": "192",
+   "cmv": "18007.78",
+   "transacciones": "30",
+   "por_cobrar": "371",
    "anuladas_cant": "0",
    "anuladas_monto": "0",
    "clientes": "27"
@@ -290,7 +290,7 @@
   {
    "periodo": "2026-12",
    "fecha": "2026-12-23",
-   "venta_acum": "295735.93",
+   "venta_acum": "296283.93",
    "plan_acum": "430769.23"
   }
  ],
@@ -315,8 +315,8 @@
     "Stage": "Ganado"
    },
    {
-    "COUNT(id)": 58,
-    "SUM(Amount)": 35752.47,
+    "COUNT(id)": 59,
+    "SUM(Amount)": 36092.47,
     "Owner": {
      "name": "Zelaya",
      "id": "6600642000000779005"
@@ -431,6 +431,6 @@
  "meta": {
   "corte_ventas": "23/12/2026",
   "consulta_crm": "23/12/2026",
-  "nota": "Diciembre 2026 en curso. Ventas, CMV, cartera, anuladas y oportunidades del CRM del 1 al 23/12 leídas de Zoho Books y Zoho CRM el 23/12/2026 a las 08:49 (solo lectura); se comparan contra el 1-23 de noviembre. Chats (SalesIQ), asistencia (People), encuestas (Survey) y publicaciones (Creator) conservan la fecha de su última foto. Plan de diciembre según la tabla enviada el 10/12 (US$560,000); el plan al corte se reparte por días hábiles de lunes a sábado, sin el 25/12. La 1ª respuesta (mediana) se calcula chat por chat: primer mensaje del asesor menos su entrada al chat. En asistencia, el día de hoy cuenta solo si ya hubo marcaje."
+  "nota": "Diciembre 2026 en curso. Ventas, CMV, cartera, anuladas y oportunidades del CRM del 1 al 23/12 leídas de Zoho Books y Zoho CRM el 23/12/2026 a las 09:49 (solo lectura); se comparan contra el 1-23 de noviembre. Chats (SalesIQ), asistencia (People), encuestas (Survey) y publicaciones (Creator) conservan la fecha de su última foto. Plan de diciembre según la tabla enviada el 10/12 (US$560,000); el plan al corte se reparte por días hábiles de lunes a sábado, sin el 25/12. La 1ª respuesta (mediana) se calcula chat por chat: primer mensaje del asesor menos su entrada al chat. En asistencia, el día de hoy cuenta solo si ya hubo marcaje."
  }
 }
