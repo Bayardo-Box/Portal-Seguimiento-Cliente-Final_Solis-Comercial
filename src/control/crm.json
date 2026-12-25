@@ -1,6 +1,6 @@
 {
  "mes": "2026-12",
- "consultado": "2026-12-24 08:57",
+ "consultado": "2026-12-25 08:59",
  "respuesta": {
   "data": [
    {
@@ -22,8 +22,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 35,
-    "SUM(Amount)": 30762,
+    "COUNT(id)": 37,
+    "SUM(Amount)": 31277,
     "Owner": {
      "name": "Huembes",
      "id": "6600642000000779003"
@@ -31,8 +31,8 @@
     "Stage": "Ganado"
    },
    {
-    "COUNT(id)": 63,
-    "SUM(Amount)": 37778.47,
+    "COUNT(id)": 65,
+    "SUM(Amount)": 38792.47,
     "Owner": {
      "name": "Zelaya",
      "id": "6600642000000779005"
@@ -76,8 +76,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 19,
-    "SUM(Amount)": 12082,
+    "COUNT(id)": 21,
+    "SUM(Amount)": 13721,
     "Owner": {
      "name": "Martínez",
      "id": "6600642000000779013"
@@ -85,8 +85,8 @@
     "Stage": "Ganado"
    },
    {
-    "COUNT(id)": 6,
-    "SUM(Amount)": 5504,
+    "COUNT(id)": 7,
+    "SUM(Amount)": 8144,
     "Owner": {
      "name": "Villanueva Aburto",
      "id": "6600642000022360001"
@@ -94,8 +94,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 26,
-    "SUM(Amount)": 25181.04,
+    "COUNT(id)": 28,
+    "SUM(Amount)": 27069.04,
     "Owner": {
      "name": "Villanueva Aburto",
      "id": "6600642000022360001"
@@ -112,8 +112,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 28,
-    "SUM(Amount)": 21637.43,
+    "COUNT(id)": 30,
+    "SUM(Amount)": 22965.43,
     "Owner": {
      "name": "Hernández",
      "id": "6600642000033109001"
@@ -130,8 +130,8 @@
     "Stage": "Perdida"
    },
    {
-    "COUNT(id)": 20,
-    "SUM(Amount)": 10545.42,
+    "COUNT(id)": 21,
+    "SUM(Amount)": 10714.42,
     "Owner": {
      "name": "Pravia",
      "id": "6600642000037636001"
@@ -139,8 +139,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 5,
-    "SUM(Amount)": 688,
+    "COUNT(id)": 6,
+    "SUM(Amount)": 778,
     "Owner": {
      "name": "Pravia",
      "id": "6600642000037636001"
