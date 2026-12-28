@@ -1,6 +1,6 @@
 {
  "mes": "2026-12",
- "fecha": "2026-12-27",
+ "fecha": "2026-12-28",
  "hora": "08:49",
  "ventas": [
   {
@@ -8,9 +8,9 @@
    "asesor": "Ana Molina",
    "grupo": "Los Robles · Senior",
    "venta_acum": "45790.83",
-   "plan_acum": "70653.85",
+   "plan_acum": "73865.38",
    "plan_mes": "83500",
-   "venta_ant_acum": "38649.15",
+   "venta_ant_acum": "39532.05",
    "cmv": "36034.85",
    "transacciones": "76",
    "por_cobrar": "16149",
@@ -38,12 +38,12 @@
    "asesor": "Atención al Cliente",
    "grupo": "Los Robles · Atención",
    "venta_acum": "33578",
-   "plan_acum": "42307.69",
+   "plan_acum": "44230.77",
    "plan_mes": "50000",
-   "venta_ant_acum": "17323.77",
+   "venta_ant_acum": "22342.77",
    "cmv": "28699.74",
    "transacciones": "53",
-   "por_cobrar": "8863.73",
+   "por_cobrar": "8823.73",
    "anuladas_cant": "0",
    "anuladas_monto": "0",
    "clientes": "47"
@@ -53,12 +53,12 @@
    "asesor": "Brandon Hernández",
    "grupo": "Los Robles · Junior",
    "venta_acum": "26126.67",
-   "plan_acum": "62023.08",
+   "plan_acum": "64842.31",
    "plan_mes": "73300",
-   "venta_ant_acum": "25942.01",
+   "venta_ant_acum": "30679",
    "cmv": "21561.49",
    "transacciones": "41",
-   "por_cobrar": "1179",
+   "por_cobrar": "1019",
    "anuladas_cant": "0",
    "anuladas_monto": "0",
    "clientes": "36"
@@ -68,9 +68,9 @@
    "asesor": "David Pravia",
    "grupo": "El Mayoreo",
    "venta_acum": "5890.62",
-   "plan_acum": "16923.08",
+   "plan_acum": "17692.31",
    "plan_mes": "20000",
-   "venta_ant_acum": "2891.83",
+   "venta_ant_acum": "3673.83",
    "cmv": "4878.93",
    "transacciones": "18",
    "por_cobrar": "775.41",
@@ -83,9 +83,9 @@
    "asesor": "David Betancourt",
    "grupo": "Los Robles · Junior",
    "venta_acum": "30700.43",
-   "plan_acum": "62023.08",
+   "plan_acum": "64842.31",
    "plan_mes": "73300",
-   "venta_ant_acum": "29346.87",
+   "venta_ant_acum": "32948.87",
    "cmv": "23101.43",
    "transacciones": "37",
    "por_cobrar": "375",
@@ -98,9 +98,9 @@
    "asesor": "Deyling Villanueva",
    "grupo": "Los Robles · Junior",
    "venta_acum": "34793.26",
-   "plan_acum": "62023.08",
+   "plan_acum": "64842.31",
    "plan_mes": "73300",
-   "venta_ant_acum": "45587.77",
+   "venta_ant_acum": "51423.77",
    "cmv": "30082.35",
    "transacciones": "33",
    "por_cobrar": "14.38",
@@ -112,40 +112,40 @@
    "periodo": "2026-12",
    "asesor": "Jassuara Huembes",
    "grupo": "Los Robles · Junior",
-   "venta_acum": "42713",
-   "plan_acum": "62023.08",
+   "venta_acum": "43771",
+   "plan_acum": "64842.31",
    "plan_mes": "73300",
-   "venta_ant_acum": "31177",
-   "cmv": "32083.4",
-   "transacciones": "53",
-   "por_cobrar": "1272",
+   "venta_ant_acum": "38174",
+   "cmv": "33190",
+   "transacciones": "54",
+   "por_cobrar": "2330",
    "anuladas_cant": "1",
    "anuladas_monto": "465",
-   "clientes": "48"
+   "clientes": "49"
   },
   {
    "periodo": "2026-12",
    "asesor": "Michelle Paladino",
    "grupo": "Ari Store",
-   "venta_acum": "32608",
-   "plan_acum": "33846.15",
+   "venta_acum": "33114",
+   "plan_acum": "35384.62",
    "plan_mes": "40000",
-   "venta_ant_acum": "28305.18",
-   "cmv": "29764.95",
-   "transacciones": "45",
-   "por_cobrar": "348",
+   "venta_ant_acum": "31823.18",
+   "cmv": "30223.95",
+   "transacciones": "46",
+   "por_cobrar": "854",
    "anuladas_cant": "1",
    "anuladas_monto": "1562",
-   "clientes": "43"
+   "clientes": "44"
   },
   {
    "periodo": "2026-12",
    "asesor": "Nahum Estrada",
    "grupo": "Los Robles · Junior",
    "venta_acum": "39767.4",
-   "plan_acum": "62023.08",
+   "plan_acum": "64842.31",
    "plan_mes": "73300",
-   "venta_ant_acum": "38660",
+   "venta_ant_acum": "40357",
    "cmv": "26309.1",
    "transacciones": "42",
    "por_cobrar": "9040",
@@ -314,8 +314,14 @@
   {
    "periodo": "2026-12",
    "fecha": "2026-12-27",
-   "venta_acum": "342512.21",
+   "venta_acum": "344076.21",
    "plan_acum": "473846.15"
+  },
+  {
+   "periodo": "2026-12",
+   "fecha": "2026-12-28",
+   "venta_acum": "344076.21",
+   "plan_acum": "495384.62"
   }
  ],
  "crm": {
@@ -339,8 +345,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 38,
-    "SUM(Amount)": 31704,
+    "COUNT(id)": 39,
+    "SUM(Amount)": 32762,
     "Owner": {
      "name": "Huembes",
      "id": "6600642000000779003"
@@ -471,8 +477,8 @@
   }
  },
  "meta": {
-  "corte_ventas": "27/12/2026",
-  "consulta_crm": "27/12/2026",
-  "nota": "Diciembre 2026 en curso. Ventas, CMV, cartera, anuladas y oportunidades del CRM del 1 al 27/12 leídas de Zoho Books y Zoho CRM el 27/12/2026 a las 08:49 (solo lectura); se comparan contra el 1-27 de noviembre. Chats (SalesIQ), asistencia (People), encuestas (Survey) y publicaciones (Creator) conservan la fecha de su última foto. Plan de diciembre según la tabla enviada el 10/12 (US$560,000); el plan al corte se reparte por días hábiles de lunes a sábado, sin el 25/12. La 1ª respuesta (mediana) se calcula chat por chat: primer mensaje del asesor menos su entrada al chat. En asistencia, el día de hoy cuenta solo si ya hubo marcaje."
+  "corte_ventas": "28/12/2026",
+  "consulta_crm": "28/12/2026",
+  "nota": "Diciembre 2026 en curso. Ventas, CMV, cartera, anuladas y oportunidades del CRM del 1 al 28/12 leídas de Zoho Books y Zoho CRM el 28/12/2026 a las 08:49 (solo lectura); se comparan contra el 1-28 de noviembre. Chats (SalesIQ), asistencia (People), encuestas (Survey) y publicaciones (Creator) conservan la fecha de su última foto. Plan de diciembre según la tabla enviada el 10/12 (US$560,000); el plan al corte se reparte por días hábiles de lunes a sábado, sin el 25/12. La 1ª respuesta (mediana) se calcula chat por chat: primer mensaje del asesor menos su entrada al chat. En asistencia, el día de hoy cuenta solo si ya hubo marcaje."
  }
 }

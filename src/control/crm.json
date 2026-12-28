@@ -1,6 +1,6 @@
 {
  "mes": "2026-12",
- "consultado": "2026-12-27 08:58",
+ "consultado": "2026-12-28 08:58",
  "respuesta": {
   "data": [
    {
@@ -22,8 +22,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 38,
-    "SUM(Amount)": 31704,
+    "COUNT(id)": 39,
+    "SUM(Amount)": 32762,
     "Owner": {
      "name": "Huembes",
      "id": "6600642000000779003"
