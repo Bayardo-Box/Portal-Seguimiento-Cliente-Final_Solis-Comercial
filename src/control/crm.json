@@ -1,6 +1,6 @@
 {
  "mes": "2026-12",
- "consultado": "2026-12-28 08:58",
+ "consultado": "2026-12-29 08:58",
  "respuesta": {
   "data": [
    {
@@ -22,8 +22,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 39,
-    "SUM(Amount)": 32762,
+    "COUNT(id)": 46,
+    "SUM(Amount)": 37199,
     "Owner": {
      "name": "Huembes",
      "id": "6600642000000779003"
@@ -94,8 +94,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 28,
-    "SUM(Amount)": 27069.04,
+    "COUNT(id)": 29,
+    "SUM(Amount)": 28548.04,
     "Owner": {
      "name": "Villanueva Aburto",
      "id": "6600642000022360001"
@@ -139,8 +139,8 @@
     "Stage": "Asesoramiento"
    },
    {
-    "COUNT(id)": 7,
-    "SUM(Amount)": 1260.62,
+    "COUNT(id)": 8,
+    "SUM(Amount)": 1720.62,
     "Owner": {
      "name": "Pravia",
      "id": "6600642000037636001"
