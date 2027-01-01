@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2027-01-01T10:48:39-06:00",
+ "generado": "2027-01-01T11:48:28-06:00",
  "tableros": {
   "plan": {
    "nombre": "Plan de Ventas",
@@ -49,10 +49,10 @@
     {
      "f": "facturas_2027-01.json.gz",
      "bytes": 105,
-     "sha": "1e9b4ea38817"
+     "sha": "1f5810f5b8ea"
     }
    ],
-   "corte": "2027-01-01T10:48:39-06:00"
+   "corte": "2027-01-01T11:48:28-06:00"
   },
   "ventas": {
    "nombre": "Dashboard de Ventas",
@@ -101,7 +101,7 @@
     {
      "f": "facturas_2027-01.json.gz",
      "bytes": 105,
-     "sha": "1e9b4ea38817"
+     "sha": "1f5810f5b8ea"
     },
     {
      "f": "lineas.json",
@@ -109,7 +109,7 @@
      "sha": "b50292600e80"
     }
    ],
-   "corte": "2027-01-01T10:48:39-06:00"
+   "corte": "2027-01-01T11:48:28-06:00"
   },
   "winback": {
    "nombre": "Recontacto de Clientes",
@@ -117,13 +117,13 @@
    "archivos": [
     {
      "f": "wb_fac.json.gz",
-     "bytes": 538415,
-     "sha": "551b81bdb098"
+     "bytes": 538414,
+     "sha": "77760dcd5438"
     },
     {
      "f": "wb_pot.json.gz",
-     "bytes": 349141,
-     "sha": "18135344855f"
+     "bytes": 349150,
+     "sha": "ece9631c5cf2"
     },
     {
      "f": "wb_may.json.gz",
@@ -132,21 +132,21 @@
     },
     {
      "f": "wb_task.json.gz",
-     "bytes": 189886,
-     "sha": "8a762dab6aa6"
+     "bytes": 189882,
+     "sha": "bc16114af39c"
     },
     {
      "f": "wb_call.json.gz",
-     "bytes": 5845,
-     "sha": "3ba5d52bf4d0"
+     "bytes": 5843,
+     "sha": "2e7db6c66164"
     },
     {
      "f": "wb_deal.json.gz",
-     "bytes": 222706,
-     "sha": "1c8b3cb5afe3"
+     "bytes": 222694,
+     "sha": "62db967c6c77"
     }
    ],
-   "corte": "2027-01-01T10:48:39-06:00"
+   "corte": "2027-01-01T11:48:28-06:00"
   },
   "cashback": {
    "nombre": "Cashback",
@@ -195,15 +195,15 @@
     {
      "f": "facturas_2027-01.json.gz",
      "bytes": 105,
-     "sha": "1e9b4ea38817"
+     "sha": "1f5810f5b8ea"
     },
     {
      "f": "cashback.json.gz",
      "bytes": 51359,
-     "sha": "13edb37e4913"
+     "sha": "e47b96190000"
     }
    ],
-   "corte": "2027-01-01T10:48:39-06:00"
+   "corte": "2027-01-01T11:48:28-06:00"
   }
  }
 }
