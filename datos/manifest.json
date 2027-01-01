@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2027-01-01T13:48:26-06:00",
+ "generado": "2027-01-01T14:48:25-06:00",
  "tableros": {
   "plan": {
    "nombre": "Plan de Ventas",
@@ -49,10 +49,10 @@
     {
      "f": "facturas_2027-01.json.gz",
      "bytes": 105,
-     "sha": "9fb5fbadccc4"
+     "sha": "9aa51993c818"
     }
    ],
-   "corte": "2027-01-01T13:48:26-06:00"
+   "corte": "2027-01-01T14:48:25-06:00"
   },
   "ventas": {
    "nombre": "Dashboard de Ventas",
@@ -101,7 +101,7 @@
     {
      "f": "facturas_2027-01.json.gz",
      "bytes": 105,
-     "sha": "9fb5fbadccc4"
+     "sha": "9aa51993c818"
     },
     {
      "f": "lineas.json",
@@ -109,7 +109,7 @@
      "sha": "b50292600e80"
     }
    ],
-   "corte": "2027-01-01T13:48:26-06:00"
+   "corte": "2027-01-01T14:48:25-06:00"
   },
   "winback": {
    "nombre": "Recontacto de Clientes",
@@ -117,13 +117,13 @@
    "archivos": [
     {
      "f": "wb_fac.json.gz",
-     "bytes": 538414,
-     "sha": "af380bbb2315"
+     "bytes": 538415,
+     "sha": "fd6b8f8dd37a"
     },
     {
      "f": "wb_pot.json.gz",
      "bytes": 349165,
-     "sha": "8313f920d78c"
+     "sha": "09d945c79a03"
     },
     {
      "f": "wb_may.json.gz",
@@ -132,21 +132,21 @@
     },
     {
      "f": "wb_task.json.gz",
-     "bytes": 189885,
-     "sha": "4503e02505f6"
+     "bytes": 189884,
+     "sha": "da1840d79e9b"
     },
     {
      "f": "wb_call.json.gz",
-     "bytes": 5845,
-     "sha": "e2d2fbfe8b24"
+     "bytes": 5843,
+     "sha": "6d449da80112"
     },
     {
      "f": "wb_deal.json.gz",
-     "bytes": 222703,
-     "sha": "494c1d43a60f"
+     "bytes": 222701,
+     "sha": "49d1a377e61c"
     }
    ],
-   "corte": "2027-01-01T13:48:26-06:00"
+   "corte": "2027-01-01T14:48:25-06:00"
   },
   "cashback": {
    "nombre": "Cashback",
@@ -195,15 +195,15 @@
     {
      "f": "facturas_2027-01.json.gz",
      "bytes": 105,
-     "sha": "9fb5fbadccc4"
+     "sha": "9aa51993c818"
     },
     {
      "f": "cashback.json.gz",
      "bytes": 51359,
-     "sha": "17800a7af184"
+     "sha": "cda22469bed8"
     }
    ],
-   "corte": "2027-01-01T13:48:26-06:00"
+   "corte": "2027-01-01T14:48:25-06:00"
   }
  }
 }
