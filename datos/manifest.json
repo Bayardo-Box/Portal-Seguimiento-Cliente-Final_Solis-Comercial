@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2027-01-01T12:48:19-06:00",
+ "generado": "2027-01-01T13:35:01-06:00",
  "tableros": {
   "plan": {
    "nombre": "Plan de Ventas",
@@ -49,10 +49,10 @@
     {
      "f": "facturas_2027-01.json.gz",
      "bytes": 105,
-     "sha": "5124d16d6c12"
+     "sha": "3acf02b4ffa8"
     }
    ],
-   "corte": "2027-01-01T12:48:19-06:00"
+   "corte": "2027-01-01T13:35:01-06:00"
   },
   "ventas": {
    "nombre": "Dashboard de Ventas",
@@ -101,7 +101,7 @@
     {
      "f": "facturas_2027-01.json.gz",
      "bytes": 105,
-     "sha": "5124d16d6c12"
+     "sha": "3acf02b4ffa8"
     },
     {
      "f": "lineas.json",
@@ -109,7 +109,7 @@
      "sha": "b50292600e80"
     }
    ],
-   "corte": "2027-01-01T12:48:19-06:00"
+   "corte": "2027-01-01T13:35:01-06:00"
   },
   "winback": {
    "nombre": "Recontacto de Clientes",
@@ -118,12 +118,12 @@
     {
      "f": "wb_fac.json.gz",
      "bytes": 538414,
-     "sha": "ba62762cce27"
+     "sha": "529fbdb8cca2"
     },
     {
      "f": "wb_pot.json.gz",
-     "bytes": 349157,
-     "sha": "ee257dd2b091"
+     "bytes": 349162,
+     "sha": "f0e323a30e20"
     },
     {
      "f": "wb_may.json.gz",
@@ -133,20 +133,20 @@
     {
      "f": "wb_task.json.gz",
      "bytes": 189885,
-     "sha": "1c3406b3a6a7"
+     "sha": "72f36b0bfad7"
     },
     {
      "f": "wb_call.json.gz",
-     "bytes": 5844,
-     "sha": "c7ac56b8c39e"
+     "bytes": 5845,
+     "sha": "d583388c339f"
     },
     {
      "f": "wb_deal.json.gz",
-     "bytes": 222693,
-     "sha": "18691fe55eea"
+     "bytes": 222702,
+     "sha": "e8f866b1009f"
     }
    ],
-   "corte": "2027-01-01T12:48:19-06:00"
+   "corte": "2027-01-01T13:35:01-06:00"
   },
   "cashback": {
    "nombre": "Cashback",
@@ -195,15 +195,15 @@
     {
      "f": "facturas_2027-01.json.gz",
      "bytes": 105,
-     "sha": "5124d16d6c12"
+     "sha": "3acf02b4ffa8"
     },
     {
      "f": "cashback.json.gz",
      "bytes": 51359,
-     "sha": "be941131aab0"
+     "sha": "f04a811f8a99"
     }
    ],
-   "corte": "2027-01-01T12:48:19-06:00"
+   "corte": "2027-01-01T13:35:01-06:00"
   }
  }
 }
