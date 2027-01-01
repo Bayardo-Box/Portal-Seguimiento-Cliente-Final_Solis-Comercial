@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-31T17:48:02-06:00",
+ "generado": "2027-01-01T06:50:59-06:00",
  "tableros": {
   "plan": {
    "nombre": "Plan de Ventas",
@@ -8,8 +8,8 @@
    "archivos": [
     {
      "f": "totales.json",
-     "bytes": 2568,
-     "sha": "81c28fa158e3"
+     "bytes": 2611,
+     "sha": "2aaf3c9d161f"
     },
     {
      "f": "facturas_2025-10.json.gz",
@@ -27,6 +27,11 @@
      "sha": "c4377bdfbdec"
     },
     {
+     "f": "facturas_2026-01.json.gz",
+     "bytes": 36307,
+     "sha": "cbdc920ea0f0"
+    },
+    {
      "f": "facturas_2026-10.json.gz",
      "bytes": 41582,
      "sha": "2437b37c48e8"
@@ -38,11 +43,16 @@
     },
     {
      "f": "facturas_2026-12.json.gz",
-     "bytes": 66396,
-     "sha": "405d97efa37c"
+     "bytes": 66530,
+     "sha": "875b94008999"
+    },
+    {
+     "f": "facturas_2027-01.json.gz",
+     "bytes": 104,
+     "sha": "8474a6b129f7"
     }
    ],
-   "corte": "2026-12-31T17:48:02-06:00"
+   "corte": "2027-01-01T06:50:59-06:00"
   },
   "ventas": {
    "nombre": "Dashboard de Ventas",
@@ -50,8 +60,8 @@
    "archivos": [
     {
      "f": "totales.json",
-     "bytes": 2568,
-     "sha": "81c28fa158e3"
+     "bytes": 2611,
+     "sha": "2aaf3c9d161f"
     },
     {
      "f": "facturas_2025-10.json.gz",
@@ -69,6 +79,11 @@
      "sha": "c4377bdfbdec"
     },
     {
+     "f": "facturas_2026-01.json.gz",
+     "bytes": 36307,
+     "sha": "cbdc920ea0f0"
+    },
+    {
      "f": "facturas_2026-10.json.gz",
      "bytes": 41582,
      "sha": "2437b37c48e8"
@@ -80,16 +95,21 @@
     },
     {
      "f": "facturas_2026-12.json.gz",
-     "bytes": 66396,
-     "sha": "405d97efa37c"
+     "bytes": 66530,
+     "sha": "875b94008999"
+    },
+    {
+     "f": "facturas_2027-01.json.gz",
+     "bytes": 104,
+     "sha": "8474a6b129f7"
     },
     {
      "f": "lineas.json",
-     "bytes": 204409,
-     "sha": "f183f82d5c8a"
+     "bytes": 205105,
+     "sha": "a59032664703"
     }
    ],
-   "corte": "2026-12-31T17:48:02-06:00"
+   "corte": "2027-01-01T06:50:59-06:00"
   },
   "winback": {
    "nombre": "Recontacto de Clientes",
@@ -97,13 +117,13 @@
    "archivos": [
     {
      "f": "wb_fac.json.gz",
-     "bytes": 538411,
-     "sha": "3b8c9f4bf89d"
+     "bytes": 538414,
+     "sha": "481319f14e93"
     },
     {
      "f": "wb_pot.json.gz",
-     "bytes": 349125,
-     "sha": "a29e2641f058"
+     "bytes": 349138,
+     "sha": "042b969fcc2f"
     },
     {
      "f": "wb_may.json.gz",
@@ -112,21 +132,21 @@
     },
     {
      "f": "wb_task.json.gz",
-     "bytes": 189887,
-     "sha": "e66ae924e101"
+     "bytes": 189885,
+     "sha": "3b39d3dd17ea"
     },
     {
      "f": "wb_call.json.gz",
-     "bytes": 5844,
-     "sha": "5231f4e7df65"
+     "bytes": 5845,
+     "sha": "ae54d97658c1"
     },
     {
      "f": "wb_deal.json.gz",
-     "bytes": 222704,
-     "sha": "ba60ec8e76af"
+     "bytes": 222703,
+     "sha": "27228227d898"
     }
    ],
-   "corte": "2026-12-31T17:48:02-06:00"
+   "corte": "2027-01-01T06:50:59-06:00"
   },
   "cashback": {
    "nombre": "Cashback",
@@ -134,8 +154,8 @@
    "archivos": [
     {
      "f": "totales.json",
-     "bytes": 2568,
-     "sha": "81c28fa158e3"
+     "bytes": 2611,
+     "sha": "2aaf3c9d161f"
     },
     {
      "f": "facturas_2025-10.json.gz",
@@ -153,6 +173,11 @@
      "sha": "c4377bdfbdec"
     },
     {
+     "f": "facturas_2026-01.json.gz",
+     "bytes": 36307,
+     "sha": "cbdc920ea0f0"
+    },
+    {
      "f": "facturas_2026-10.json.gz",
      "bytes": 41582,
      "sha": "2437b37c48e8"
@@ -164,16 +189,21 @@
     },
     {
      "f": "facturas_2026-12.json.gz",
-     "bytes": 66396,
-     "sha": "405d97efa37c"
+     "bytes": 66530,
+     "sha": "875b94008999"
+    },
+    {
+     "f": "facturas_2027-01.json.gz",
+     "bytes": 104,
+     "sha": "8474a6b129f7"
     },
     {
      "f": "cashback.json.gz",
-     "bytes": 51354,
-     "sha": "c4ef5a713561"
+     "bytes": 51358,
+     "sha": "1df4c3c39080"
     }
    ],
-   "corte": "2026-12-31T17:48:02-06:00"
+   "corte": "2027-01-01T06:50:59-06:00"
   }
  }
 }
